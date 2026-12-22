@@ -1,0 +1,18 @@
+{
+  "name": "2027 日本冬季独行日志",
+  "short_name": "日本冬旅2027",
+  "description": "2027年1月22日—2月5日日本冬季11天10晚自由行完整执行手册与离线旅行日志",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F3EC",
+  "theme_color": "#1E3A5F",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
