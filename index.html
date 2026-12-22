@@ -1,0 +1,2881 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#1E3A5F" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="日本冬旅2027" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="apple-touch-icon" href="./icon.svg" />
+<title>2027 日本冬季独行日志｜1.22—2.05 完整执行手册</title>
+<style>
+  /* === Editorial Japanese Winter Journal Palette (Washi × Indigo × Torii) === */
+  :root,
+  html[data-theme="light"] {
+    --bg: #F6F3EC;
+    --bg-elev: #FFFFFF;
+    --bg-soft: #EFEAE0;
+    --bg-glass: rgba(246, 243, 236, 0.88);
+    --ink: #1C232B;
+    --ink-2: #3A4450;
+    --muted: #646E79;
+    --line: #E0D9CA;
+    --line-strong: #CBBFA9;
+    --indigo: #1E3A5F;
+    --indigo-soft: #E8EEF5;
+    --indigo-ink: #FFFFFF;
+    --vermilion: #C23B2B;
+    --vermilion-soft: #FCECE9;
+    --sage: #2F6B4F;
+    --sage-soft: #E7F2EC;
+    --gold: #9A6F09;
+    --gold-soft: #FBF3DE;
+    --slate: #526273;
+    --slate-soft: #EBF0F4;
+    --shadow-sm: 0 1px 2px rgba(28, 35, 43, 0.05), 0 4px 14px rgba(28, 35, 43, 0.04);
+    --shadow-md: 0 8px 28px rgba(28, 35, 43, 0.09);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --hero-grad: linear-gradient(135deg, #162B47 0%, #24476E 58%, #365773 100%);
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0E151E;
+    --bg-elev: #16202C;
+    --bg-soft: #1E2B3B;
+    --bg-glass: rgba(14, 21, 30, 0.88);
+    --ink: #EDF2F7;
+    --ink-2: #C9D3DF;
+    --muted: #8FA0B2;
+    --line: #273649;
+    --line-strong: #394D66;
+    --indigo: #7FB2EA;
+    --indigo-soft: #1B2E45;
+    --indigo-ink: #0C1520;
+    --vermilion: #F07363;
+    --vermilion-soft: #381E1E;
+    --sage: #73C29B;
+    --sage-soft: #173026;
+    --gold: #E8C15E;
+    --gold-soft: #332A16;
+    --slate: #A3B5C9;
+    --slate-soft: #1D2936;
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.35);
+    --hero-grad: linear-gradient(135deg, #0A1320 0%, #162B47 60%, #243A54 100%);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 1.62;
+    overflow-x: hidden;
+  }
+
+  .serif {
+    font-family: "Songti SC", "STSong", "Noto Serif SC", "Hiragino Mincho ProN", Georgia, serif;
+  }
+
+  .num { font-variant-numeric: tabular-nums; }
+
+  a { color: var(--indigo); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  button, input, textarea, select {
+    font: inherit;
+    color: inherit;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* === Hero Banner === */
+  .hero {
+    background: var(--hero-grad);
+    color: #F8FAFC;
+    position: relative;
+    overflow: hidden;
+    padding: 26px 0 22px;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 86% 24%, rgba(232, 193, 94, 0.22), transparent 36%),
+      radial-gradient(circle at 12% 95%, rgba(194, 59, 43, 0.26), transparent 40%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 42px);
+    pointer-events: none;
+  }
+
+  /* Subtle Mount Fuji SVG silhouette */
+  .hero-fuji {
+    position: absolute;
+    right: -20px;
+    bottom: -2px;
+    width: 340px;
+    max-width: 65vw;
+    opacity: 0.16;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(6px);
+  }
+
+  .hero-kicker .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #F4C95D;
+    box-shadow: 0 0 0 4px rgba(244, 201, 93, 0.22);
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.1);
+    color: #FFFFFF;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.12s ease;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+  .btn-ghost:active { transform: scale(0.97); }
+
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: clamp(24px, 4.4vw, 36px);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+
+  .hero-sub {
+    margin: 0 0 18px;
+    color: rgba(241, 245, 249, 0.85);
+    font-size: 13.5px;
+    max-width: 720px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-pill {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    backdrop-filter: blur(6px);
+  }
+  .stat-label {
+    font-size: 12px;
+    color: rgba(226, 232, 240, 0.78);
+    margin-bottom: 2px;
+  }
+  .stat-val {
+    font-size: 16px;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.25;
+  }
+  .stat-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 99px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .stat-bar > i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #F4C95D, #FF8E72);
+    border-radius: 99px;
+    transition: width 0.35s ease;
+  }
+
+  /* === Sticky Primary Nav === */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .primary-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 10px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  .primary-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: all 0.16s ease;
+  }
+  .tab-btn:hover { color: var(--ink); background: var(--bg-soft); }
+  .tab-btn.active {
+    background: var(--indigo);
+    color: var(--indigo-ink);
+    box-shadow: 0 3px 10px rgba(30, 58, 95, 0.22);
+  }
+  .tab-badge {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.22);
+    font-weight: 600;
+  }
+  .tab-btn:not(.active) .tab-badge {
+    background: var(--vermilion-soft);
+    color: var(--vermilion);
+  }
+
+  /* === Main Views === */
+  main { padding: 18px 0 68px; }
+  .view { display: none; animation: fadeUp 0.22s ease; }
+  .view.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === Generic Cards === */
+  .card {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  /* === Controls Bar (Day strip + filters) === */
+  .day-strip-wrap {
+    margin-bottom: 12px;
+  }
+  .day-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 4px 2px 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .day-strip::-webkit-scrollbar { display: none; }
+
+  .day-chip {
+    flex: 0 0 auto;
+    min-width: 90px;
+    border: 1px solid var(--line);
+    background: var(--bg-elev);
+    border-radius: 13px;
+    padding: 8px 11px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.16s ease;
+    position: relative;
+  }
+  .day-chip:hover { border-color: var(--indigo); transform: translateY(-1px); }
+  .day-chip.active {
+    background: var(--indigo);
+    border-color: var(--indigo);
+    color: var(--indigo-ink);
+    box-shadow: 0 6px 16px rgba(30, 58, 95, 0.22);
+  }
+  .day-chip-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .day-chip-city {
+    font-size: 12px;
+    opacity: 0.85;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+  .day-chip-sub {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    opacity: 0.72;
+    margin-top: 4px;
+  }
+  .chip-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+  .chip-dot.partial { background: var(--gold); }
+  .chip-dot.done { background: #36A16F; }
+  .day-chip.active .chip-dot.done { background: #8CE8B8; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-bottom: 16px;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pill-btn {
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    color: var(--ink-2);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .pill-btn:hover { border-color: var(--indigo); }
+  .pill-btn.active {
+    background: var(--indigo);
+    color: var(--indigo-ink);
+    border-color: var(--indigo);
+  }
+  .pill-btn.p-must.active { background: var(--vermilion); border-color: var(--vermilion); color: #fff; }
+  .pill-btn.p-rec.active { background: var(--gold); border-color: var(--gold); color: #fff; }
+  .pill-btn.p-opt.active { background: var(--slate); border-color: var(--slate); color: #fff; }
+
+  .search-input {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    width: 190px;
+    max-width: 100%;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px var(--indigo-soft); }
+
+  /* === Day Header & Metadata === */
+  .day-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 22px;
+    overflow: hidden;
+  }
+
+  .day-head {
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-elev) 100%);
+  }
+
+  .day-head-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .day-num-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--vermilion);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .day-num-badge.phase-transit { background: var(--indigo); }
+  .day-num-badge.phase-kansai { background: #8B3A2E; }
+  .day-num-badge.phase-kanto { background: #1E3A5F; }
+
+  .day-title {
+    margin: 0 0 4px;
+    font-size: clamp(19px, 3vw, 23px);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .day-theme {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  .day-progress-box {
+    min-width: 140px;
+    text-align: right;
+  }
+  .day-progress-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--indigo);
+    margin-bottom: 4px;
+  }
+  .mini-bar {
+    width: 140px;
+    height: 6px;
+    background: var(--line);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-left: auto;
+  }
+  .mini-bar > i {
+    display: block;
+    height: 100%;
+    background: var(--sage);
+    transition: width 0.3s ease;
+  }
+
+  .day-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .meta-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 10px;
+    color: var(--ink-2);
+  }
+  .meta-tag.hotel { background: var(--indigo-soft); border-color: transparent; color: var(--indigo); font-weight: 600; }
+  .meta-tag.sunset { background: var(--gold-soft); border-color: transparent; color: var(--gold); font-weight: 600; }
+  .meta-tag.cost { background: var(--sage-soft); border-color: transparent; color: var(--sage); font-weight: 600; }
+
+  .day-body { padding: 18px 20px 20px; }
+
+  /* === Callout / Alert === */
+  .callout {
+    border-left: 4px solid var(--indigo);
+    background: var(--indigo-soft);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 11px 14px;
+    font-size: 13px;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+  .callout.warn {
+    border-left-color: var(--vermilion);
+    background: var(--vermilion-soft);
+  }
+  .callout.tip {
+    border-left-color: var(--sage);
+    background: var(--sage-soft);
+  }
+  .callout strong { color: var(--ink); }
+
+  /* === Metro-Style Route Diagram === */
+  .route-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-bottom: 16px;
+  }
+  .route-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .route-track {
+    display: flex;
+    align-items: flex-start;
+    overflow-x: auto;
+    padding: 4px 2px 8px;
+    gap: 0;
+    scrollbar-width: thin;
+  }
+  .route-node {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 96px;
+    max-width: 132px;
+    text-align: center;
+    position: relative;
+  }
+  .route-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg-elev);
+    border: 3px solid var(--indigo);
+    position: relative;
+    z-index: 2;
+    margin-bottom: 6px;
+  }
+  .route-node.start .route-dot { border-color: var(--sage); background: var(--sage); }
+  .route-node.end .route-dot { border-color: var(--vermilion); background: var(--vermilion); }
+  .route-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    padding: 0 4px;
+  }
+  .route-jp {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    padding: 0 4px;
+  }
+  .route-edge {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 112px;
+    padding-top: 5px;
+    margin: 0 -34px;
+    position: relative;
+    z-index: 1;
+  }
+  .route-line {
+    width: 100%;
+    height: 4px;
+    background: var(--indigo);
+    border-radius: 2px;
+    position: relative;
+  }
+  .route-line::after {
+    content: "";
+    position: absolute;
+    right: 26px;
+    top: -3px;
+    border-left: 6px solid var(--indigo);
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+  }
+  .route-edge-txt {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    white-space: nowrap;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+  }
+
+  /* === Interactive Special Panel (Fuji Compare / Osaka Pass Calc) === */
+  .interactive-panel {
+    background: var(--bg-soft);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+  .interactive-panel h4 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .compare-col {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    font-size: 12.5px;
+  }
+  .compare-col.best {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 2px var(--sage-soft);
+  }
+  .toggle-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .toggle-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 11px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-chip input { accent-color: var(--indigo); cursor: pointer; }
+  .calc-results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .calc-box {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    text-align: center;
+  }
+  .calc-box.winner {
+    border-color: var(--sage);
+    background: var(--sage-soft);
+  }
+  .calc-box .lbl { font-size: 12px; color: var(--muted); }
+  .calc-box .val { font-size: 17px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+  .calc-box.winner .val { color: var(--sage); }
+
+  /* === Timeline 4-Column Table (Desktop) & Stacked Cards (Mobile) === */
+  .timeline-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    font-size: 13px;
+  }
+  .timeline-table thead th {
+    background: var(--bg-soft);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .timeline-table tbody tr {
+    transition: background 0.14s ease, opacity 0.2s ease;
+  }
+  .timeline-table tbody tr:not(:last-child) td {
+    border-bottom: 1px solid var(--line);
+  }
+  .timeline-table tbody tr:hover {
+    background: var(--bg);
+  }
+  .timeline-table tbody tr.is-done {
+    background: var(--sage-soft);
+    opacity: 0.78;
+  }
+  .timeline-table tbody tr.is-done .node-title {
+    text-decoration: line-through;
+  }
+  .timeline-table tbody td {
+    padding: 11px 12px;
+    vertical-align: top;
+  }
+  .col-time { width: 132px; white-space: nowrap; }
+  .col-node { width: 205px; }
+  .col-route { width: 32%; }
+
+  .time-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .chk {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--sage);
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+  .time-str {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--indigo);
+  }
+  .node-title {
+    font-weight: 700;
+    color: var(--ink);
+    display: block;
+    line-height: 1.38;
+  }
+  .p-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 99px;
+    margin-top: 5px;
+  }
+  .p-badge.must { background: var(--vermilion-soft); color: var(--vermilion); }
+  .p-badge.rec { background: var(--gold-soft); color: var(--gold); }
+  .p-badge.opt { background: var(--slate-soft); color: var(--slate); }
+
+  .route-txt, .tip-txt {
+    color: var(--ink-2);
+    line-height: 1.56;
+  }
+  .route-txt code, .tip-txt code {
+    background: var(--bg-soft);
+    padding: 1px 5px;
+    border-radius: 5px;
+    font-size: 12px;
+  }
+
+  /* Mobile card fallback for timeline table */
+  @media (max-width: 780px) {
+    .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .compare-grid, .calc-results { grid-template-columns: 1fr; }
+    .timeline-table { border: none; background: transparent; overflow: visible; }
+    .timeline-table thead { display: none; }
+    .timeline-table tbody, .timeline-table tbody tr, .timeline-table tbody td {
+      display: block;
+      width: 100%;
+    }
+    .timeline-table tbody tr {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--indigo);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: var(--bg-elev);
+      padding: 10px 12px;
+    }
+    .timeline-table tbody tr.row-must { border-left-color: var(--vermilion); }
+    .timeline-table tbody tr.row-opt { border-left-color: var(--slate); }
+    .timeline-table tbody tr.is-done { border-left-color: var(--sage); background: var(--sage-soft); }
+    .timeline-table tbody tr:not(:last-child) td { border-bottom: none; }
+    .timeline-table tbody td { padding: 3px 0; }
+    .col-time, .col-node, .col-route { width: 100%; }
+    .col-route {
+      margin-top: 6px;
+      padding-top: 6px !important;
+      border-top: 1px dashed var(--line);
+      font-size: 12.5px;
+    }
+    .col-tip { font-size: 12.5px; margin-top: 4px; }
+    .day-head { padding: 16px; }
+    .day-body { padding: 14px; }
+    .day-progress-box { text-align: left; }
+    .mini-bar { margin-left: 0; }
+  }
+
+  /* === Day Footer (Links, Pass, Backup, Journal) === */
+  .day-foot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  @media (max-width: 720px) { .day-foot-grid { grid-template-columns: 1fr; } }
+
+  .foot-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 12.5px;
+  }
+  .foot-card h5 {
+    margin: 0 0 6px;
+    font-size: 12.5px;
+    color: var(--indigo);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .ext-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    color: var(--indigo);
+    text-decoration: none;
+    transition: all 0.14s ease;
+  }
+  .ext-pill:hover {
+    border-color: var(--indigo);
+    background: var(--indigo-soft);
+    text-decoration: none;
+  }
+
+  /* === Travel Journal Diary Box === */
+  .journal-box {
+    margin-top: 16px;
+    background: var(--gold-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+  }
+  html[data-theme="dark"] .journal-box {
+    background: #1C232B;
+    border-color: #323E4E;
+  }
+  .journal-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .journal-head h5 {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+  .mood-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .mood-btn {
+    border: 1px solid var(--line);
+    background: var(--bg-elev);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .mood-btn.active {
+    background: var(--vermilion);
+    border-color: var(--vermilion);
+    color: #fff;
+  }
+  .journal-textarea {
+    width: 100%;
+    min-height: 76px;
+    border: 1px solid var(--line);
+    background: var(--bg-elev);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    font-size: 13px;
+    resize: vertical;
+    outline: none;
+  }
+  .journal-textarea:focus { border-color: var(--indigo); }
+  .journal-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 12px;
+  }
+  .spend-input {
+    width: 110px;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    background: var(--bg-elev);
+    border-radius: 7px;
+    font-size: 12.5px;
+  }
+  .saved-badge { color: var(--sage); font-weight: 600; }
+
+  .day-nav-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .btn-primary, .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-primary {
+    background: var(--indigo);
+    color: var(--indigo-ink);
+    border: 1px solid var(--indigo);
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-outline {
+    background: var(--bg-elev);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-outline:hover { border-color: var(--indigo); }
+  .btn-danger { color: var(--vermilion); border-color: var(--vermilion-soft); }
+
+  /* === Budget & FX === */
+  .fx-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 680px) { .fx-grid { grid-template-columns: 1fr; } }
+  .fx-field label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .fx-field input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .budget-total-hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    background: var(--indigo-soft);
+    border-radius: var(--radius-md);
+    margin-bottom: 14px;
+  }
+  .budget-big {
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 800;
+    color: var(--indigo);
+    line-height: 1.15;
+  }
+  .budget-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .budget-table th, .budget-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  .budget-table th { font-size: 12px; color: var(--muted); background: var(--bg-soft); }
+  .budget-table td.r, .budget-table th.r { text-align: right; white-space: nowrap; }
+  .budget-table tr.subtotal td { font-weight: 700; background: var(--bg); }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  .stack-bar {
+    display: flex;
+    height: 18px;
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 10px 0 12px;
+    background: var(--bg-soft);
+  }
+  .stack-seg { height: 100%; transition: width 0.35s ease; }
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 5px;
+    vertical-align: -1px;
+  }
+
+  /* === Countdown & Checklists === */
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 720px) { .countdown-grid { grid-template-columns: 1fr; } }
+  .cd-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--indigo);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .cd-card.urgent { border-left-color: var(--vermilion); }
+  .cd-card.done { border-left-color: var(--sage); opacity: 0.72; }
+  .cd-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .cd-time {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--vermilion);
+    background: var(--vermilion-soft);
+    padding: 3px 9px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .cd-card.done .cd-time {
+    color: var(--sage);
+    background: var(--sage-soft);
+  }
+
+  .pack-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 720px) { .pack-grid { grid-template-columns: 1fr; } }
+  .pack-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 6px;
+    border-bottom: 1px dashed var(--line);
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .pack-item:last-child { border-bottom: none; }
+  .pack-item.checked span {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  /* === Hotels & Contingency === */
+  .hotel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 820px) { .hotel-grid { grid-template-columns: 1fr; } }
+  .hotel-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--bg-elev);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .hotel-card.warn-hotel { border-color: var(--vermilion); }
+
+  .rule-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 760px) { .rule-list { grid-template-columns: 1fr; } }
+  .rule-item {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 12.5px;
+  }
+
+  /* === Footer === */
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding: 20px 0 42px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+  }
+
+  /* === Print === */
+  @media print {
+    .nav-wrap, .toolbar, .day-strip-wrap, .hero-actions, .journal-box, .day-nav-footer, .btn-primary, .btn-outline, .chk { display: none !important; }
+    .view { display: block !important; }
+    .day-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+    body { background: #fff; color: #000; }
+    .hero { background: #1E3A5F !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="hero-fuji" viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0 160 L125 48 Q162 18 180 18 Q198 18 235 48 L360 160 Z" fill="#FFFFFF"/>
+    <path d="M125 48 Q162 18 180 18 Q198 18 235 48 L215 62 L198 52 L180 68 L162 52 L145 62 Z" fill="#DDE9F5"/>
+  </svg>
+  <div class="container hero-inner">
+    <div class="hero-top">
+      <div class="hero-kicker">
+        <span class="dot"></span>
+        <span>2027.01.22 — 02.05 · 11天10晚 · 独行旅行日志</span>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-ghost" id="btn-theme" title="切换日间和纸/夜间蓝调">🌙 夜间</button>
+        <button class="btn-ghost" id="btn-print" title="打印或另存PDF">🖨 打印</button>
+        <button class="btn-ghost" id="btn-export-top" title="备份旅行日志JSON">💾 备份</button>
+      </div>
+    </div>
+    <h1 class="serif">冬日纵贯日本 · 个人旅行日志</h1>
+    <p class="hero-sub">长沙 → 深圳 → 香港 → 羽田 / 横滨 → 东京 / 富士山 → 夜行大巴 → 京都 → 大阪 → 宇治 / 奈良 → 舞子明石 / 神户 → 关西机场返程（赶在 2月5日除夕 17:00 前到家）</p>
+    <div class="hero-stats">
+      <div class="stat-pill">
+        <div class="stat-label">距出发倒计时</div>
+        <div class="stat-val num" id="stat-countdown">计算中…</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">行程打卡进度</div>
+        <div class="stat-val num" id="stat-checkin">0 / 0</div>
+        <div class="stat-bar"><i id="stat-checkin-bar" style="width:0%"></i></div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">动态预算估算</div>
+        <div class="stat-val num" id="stat-budget">10,019 元</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">关键预约 / 装备</div>
+        <div class="stat-val num" id="stat-prep">0 / 0</div>
+        <div class="stat-bar"><i id="stat-prep-bar" style="width:0%"></i></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="nav-wrap">
+  <div class="container">
+    <nav class="primary-tabs" id="primary-tabs" aria-label="主导航">
+      <button class="tab-btn active" data-view="itinerary">🗓 行程日志 <span class="tab-badge" id="badge-days">15天</span></button>
+      <button class="tab-btn" data-view="budget">💰 预算与汇率</button>
+      <button class="tab-btn" data-view="booking">⏰ 抢票倒计时 <span class="tab-badge" id="badge-book">8项</span></button>
+      <button class="tab-btn" data-view="packing">🎒 装备清单</button>
+      <button class="tab-btn" data-view="guide">🆘 酒店与应急</button>
+    </nav>
+  </div>
+</div>
+
+<main class="container">
+  <!-- VIEW 1: ITINERARY & JOURNAL -->
+  <section id="view-itinerary" class="view active">
+    <div class="day-strip-wrap">
+      <div class="day-strip" id="day-strip" aria-label="日期快速切换"></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-group" id="priority-filters">
+        <button class="pill-btn active" data-filter="all">全部节点</button>
+        <button class="pill-btn p-must" data-filter="must">🔴 必去</button>
+        <button class="pill-btn p-rec" data-filter="rec">🟡 推荐</button>
+        <button class="pill-btn p-opt" data-filter="opt">⚪ 可放弃</button>
+      </div>
+      <div class="filter-group">
+        <input class="search-input" id="search-input" type="search" placeholder="搜索景点 / 车站 / 美食…" />
+        <button class="pill-btn" id="btn-mode-toggle">📑 展开全部15天</button>
+      </div>
+    </div>
+
+    <div id="days-container"></div>
+  </section>
+
+  <!-- VIEW 2: BUDGET & FX -->
+  <section id="view-budget" class="view">
+    <div class="card">
+      <h2 class="card-title">💱 实时汇率与收银台换算器 <span style="font-size:12px;color:var(--muted);font-weight:500;">修改汇率将同步重算全部预算</span></h2>
+      <div class="fx-grid" style="margin-bottom:14px;">
+        <div class="fx-field">
+          <label for="rate-jpy">100 JPY = ? CNY（2026.12 参考 4.15）</label>
+          <input id="rate-jpy" type="number" step="0.01" value="4.15" class="num" />
+        </div>
+        <div class="fx-field">
+          <label for="rate-hkd">1 HKD = ? CNY（2026.12 参考 0.856）</label>
+          <input id="rate-hkd" type="number" step="0.001" value="0.856" class="num" />
+        </div>
+        <div class="fx-field">
+          <label>换算参考</label>
+          <div id="fx-quick-ref" style="padding:10px 12px;border-radius:10px;background:var(--bg-soft);font-size:12.5px;" class="num">1 CNY ≈ 24.1 JPY ｜ 1.17 HKD</div>
+        </div>
+      </div>
+      <div class="fx-grid">
+        <div class="fx-field">
+          <label for="conv-jpy">日元 (JPY)</label>
+          <input id="conv-jpy" type="number" placeholder="例如 1500" class="num" />
+        </div>
+        <div class="fx-field">
+          <label for="conv-cny">人民币 (CNY)</label>
+          <input id="conv-cny" type="number" placeholder="例如 100" class="num" />
+        </div>
+        <div class="fx-field">
+          <label for="conv-hkd">港元 (HKD)</label>
+          <input id="conv-hkd" type="number" placeholder="例如 100" class="num" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">📊 动态总预算测算（含省钱开关）</h2>
+      <div class="budget-total-hero">
+        <div>
+          <div style="font-size:12px;color:var(--muted);font-weight:600;">当前配置预估总开销（不含大额伴手礼购物）</div>
+          <div class="budget-big num" id="budget-grand-total">—</div>
+          <div style="font-size:12.5px;color:var(--muted);margin-top:4px;" id="budget-target-diff"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn-outline" id="btn-preset-frugal">⚡ 极简省钱版</button>
+          <button class="btn-primary" id="btn-preset-std">⭐ 标准推荐版</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600;">点击切换可选项（实时更新总额与结构图）：</div>
+        <div class="toggle-checks" id="budget-toggles"></div>
+      </div>
+
+      <div class="stack-bar" id="budget-stack-bar"></div>
+      <div class="legend-row" id="budget-legend"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🧾 分项明细表（严格区分 JPY / HKD / CNY）</h2>
+      <div class="table-scroll">
+        <table class="budget-table" id="budget-detail-table"></table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">✍️ 每日手记实际额外记账汇总</h2>
+      <div id="actual-spend-summary" style="font-size:13px;color:var(--ink-2);"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: BOOKING COUNTDOWN -->
+  <section id="view-booking" class="view">
+    <div class="callout warn">
+      <strong>春运与放票双红线：</strong>当前基准 2026年12月22日；<strong>2027年2月5日是农历除夕，2月6日是春节</strong>！以下时间均为<strong>北京时间（CST）</strong>，建议勾选完成的预约项并设手机闹钟。
+    </div>
+    <div class="countdown-grid" id="booking-grid"></div>
+  </section>
+
+  <!-- VIEW 4: PACKING CHECKLIST -->
+  <section id="view-packing" class="view">
+    <div class="card">
+      <h2 class="card-title">🎒 出发前装备清单 <span class="num" style="font-size:13px;color:var(--sage);" id="pack-progress-txt">0 / 0</span></h2>
+      <div class="mini-bar" style="width:100%;height:8px;margin:0 0 14px;"><i id="pack-progress-bar" style="width:0%"></i></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <input class="search-input" id="pack-add-input" style="flex:1;min-width:180px;width:auto;" placeholder="添加自定义物品（如：相机备用电池、口罩）…" />
+        <select id="pack-add-cat" style="padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:12.5px;">
+          <option value="docs">证件与票据</option>
+          <option value="winter">冬季防寒穿搭</option>
+          <option value="tech">电子与交通卡</option>
+          <option value="care">夜巴神器与药物</option>
+        </select>
+        <button class="btn-primary" id="btn-pack-add">＋ 添加</button>
+      </div>
+    </div>
+    <div class="pack-grid" id="packing-grid"></div>
+  </section>
+
+  <!-- VIEW 5: HOTELS, RULES, CONTINGENCY & DEPLOY -->
+  <section id="view-guide" class="view">
+    <div class="card">
+      <h2 class="card-title">🏨 住宿与行李寄存规则核查</h2>
+      <div class="hotel-grid" id="hotel-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">⚠️ 2026—2027 关键新规速查（避开过时老攻略）</h2>
+      <div class="rule-list" id="rule-list"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🆘 突发应急预案速查</h2>
+      <div class="filter-group" id="cont-filters" style="margin-bottom:12px;"></div>
+      <div id="cont-list"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🌐 数据备份 &amp; 部署为在线网址</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <button class="btn-primary" id="btn-export-json">💾 导出日志备份 (.json)</button>
+        <label class="btn-outline" style="cursor:pointer;">
+          📂 导入恢复备份
+          <input type="file" id="input-import-json" accept="application/json" style="display:none;" />
+        </label>
+        <button class="btn-outline btn-danger" id="btn-reset-all">🗑 清空所有打卡与手记</button>
+      </div>
+      <div class="callout tip" style="margin-bottom:0;">
+        <strong>把这份 HTML 变成手机随时打开的专属网址（免费 1 分钟）：</strong><br/>
+        • <strong>最简单</strong>：把同目录下的 <code>index.html</code> 拖进 <strong>Cloudflare Pages（Direct Upload）</strong> 或 <strong>Netlify Drop</strong>，立刻生成专属 <code>https://xxx.pages.dev</code> 链接，微信/Safari 打开并「添加到主屏幕」即成离线旅游 App！<br/>
+        • <strong>离线携带</strong>：也可直接 AirDrop / 微信文件发送 <code>index.html</code> 到手机用浏览器打开，<strong>零外部依赖、无网地铁隧道照常查看与打卡</strong>。所有打卡、手记、实际记账均保存在当前浏览器 <code>localStorage</code> 中，更换设备前记得点击「导出日志备份」。
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer container">
+  <div>2027年日本冬季独行旅行日志 · 编制基准：2026年12月22日 · 日本境内均为 JST 当地时间</div>
+  <div style="margin-top:4px;">汇率与票价均标注 JPY / HKD / CNY，未最终公布的2027列车时刻均注明参考，出行前请以 12306 与各官网实时数据为准。</div>
+</footer>
+<script>
+const DAYS = [
+  {
+    id: "d01", num: "DAY 01", date: "1月22日", short: "1/22", weekday: "周五", city: "长沙",
+    phase: "transit", theme: "出发准备与夜间硬卧赴深",
+    hotel: "普速硬卧（长沙→深圳东）", sunset: "—", temp: "长沙冬夜",
+    costLabel: "≈ 290 CNY",
+    costDetail: "交通约 240 CNY（硬卧估235+地铁5）｜门票 0 CNY｜餐饮补给约 50 CNY",
+    alert: { type: "info", html: "<strong>出发前必查：</strong>HK Express 若未购托运，随身行李严限 <strong>7kg</strong>；Visit Japan Web 提前截图；准备 30,000～40,000 JPY 现金与硬币。" },
+    route: [
+      { n: "长沙家中/学校", jp: "打包终检", t: "start" },
+      { n: "长沙站", jp: "地铁2号线", e: "25-40分 / 3-5 CNY" },
+      { n: "V3209 / N37", jp: "硬卧过夜", e: "约9h / 225-245 CNY" },
+      { n: "深圳东站", jp: "次晨06:35或07:20", t: "end" }
+    ],
+    rows: [
+      { t: "09:00～12:00", n: "证件与电子资料终检", p: "must", r: "居家操作｜0 CNY", k: "核对①护照(>6个月)、日本签证、往返机票打印件；②Visit Japan Web 入境+海关 QR 码截图；③港澳通行证+有效签注（与护照双保险）；④三家酒店确认单＋30,000～40,000 JPY 现金及硬币。" },
+      { t: "12:00～16:00", n: "打包与行李称重", p: "must", r: "居家操作｜0 CNY", k: "HK Express 无托运严限 7kg！洋葱式穿搭：羽绒服＋抓绒/毛衣＋发热内衣＋手套围巾＋保温杯＋暖宝宝。充电宝≤100Wh严禁托运。" },
+      { t: "16:00～17:30", n: "休息与提前晚餐", p: "rec", r: "长沙本地简餐｜约 35 CNY", k: "清淡热食防夜车肠胃不适；下载离线地图、Yahoo!乗換案内、ecbo cloak，iPhone 钱包开通 Suica/ICOCA 并预充 3,000～5,000 JPY。" },
+      { t: "18:00～19:15", n: "前往长沙站", p: "must", r: "地铁2号线 → 长沙火车站（3/4口）｜3～5 CNY（约25～40分）", k: "春运前夕客流大，预留充足安检核验时间。V3209（21:08发）最晚19:45到站；N37（22:25发）最晚20:45到站。" },
+      { t: "19:15～20:40", n: "候车与检票准备", p: "rec", r: "站内候车室｜早餐面包/水约 15 CNY", k: "买好次日早晨牛奶面包避免口岸匆忙；核对身份证与12306铺位（推荐中铺）。" },
+      { t: "20:40～21:08", n: "进站登车（首选 V3209）", p: "must", r: "首选 V3209：21:08发 → 次日06:35抵深圳东（9h27m）｜硬卧 225～245 CNY（硬座约126 CNY）", k: "备选 N37：长沙 22:02到 / 22:25发 → 次日07:20抵深圳东（8h55m）。以 12306 实际售票与时刻为准。" },
+      { t: "21:08～22:30", n: "车上安顿与休息", p: "rec", r: "护照手机贴身枕下防盗｜0 CNY", k: "耳塞＋眼罩＋U型枕，设 06:00（V3209）或 06:45（N37）闹钟，夜间盖好被子防着凉。" }
+    ],
+    pass: "长沙市内单刷地铁码即可，长途优先硬卧保存体力，勿为了省约100 CNY坐硬座熬夜。",
+    backup: "若 V3209 无卧铺，立刻改抢 N37 或长沙站/长沙南站中转车次（务必在 1/23 09:00 前抵深圳）。",
+    links: [
+      { label: "Google Maps 长沙站", url: "https://www.google.com/maps/search/?api=1&query=Changsha+Railway+Station" }
+    ]
+  },
+  {
+    id: "d02", num: "DAY 02", date: "1月23日", short: "1/23", weekday: "周六", city: "深圳→香港",
+    phase: "transit", theme: "罗湖过关、维港精华与 HKG T2 无误登机",
+    hotel: "香港快运 UO628 机上（跨午夜）", sunset: "18:06 HKT", temp: "18°C / 13°C",
+    costLabel: "日常 ≈ 295 CNY（机票已购 826）",
+    costDetail: "交通+寄存约 115 CNY（5 CNY+128 HKD）｜餐饮约 210 HKD（≈180 CNY）｜已购机票 826 CNY",
+    alert: { type: "warn", html: "<strong>航班红线（2026年5月新规）：</strong>UO628（19:55 HKT→00:45 JST）HK Express 值机已全部迁至 <strong>HKG T2 的 U 岛</strong>！起飞前1小时（18:55）关柜、前30分钟关登机口，过完安检需乘 <strong>APM 捷运前往 T1 登机口</strong>，<strong>务必 16:45—17:15 抵达 T2</strong>！" },
+    route: [
+      { n: "深圳东/布吉站", jp: "06:35或07:20", t: "start" },
+      { n: "罗湖口岸", jp: "地铁3→1号线老街", e: "35-40分 / 4-5 CNY" },
+      { n: "尖沙咀/尖东", jp: "东铁→红磡→屯马", e: "50分 / 43.5 HKD" },
+      { n: "星光大道·维港", jp: "寄存轻装打卡", e: "步行" },
+      { n: "HKG T2 U岛", jp: "城巴A21巴士", e: "60-75分 / 34.6 HKD" },
+      { n: "UO628 赴羽田", jp: "APM→T1 19:55飞", t: "end" }
+    ],
+    rows: [
+      { t: "06:00～06:35", n: "起床洗漱准备下车", p: "must", r: "V3209 预计 06:35 抵深圳东（N37 为 07:20，后续顺延45分但机场出发死线不变）", k: "清点护照、港澳通行证、充电宝与外套，勿遗落物品在铺位。" },
+      { t: "06:35～07:20", n: "深圳东站→罗湖口岸", p: "must", r: "步行至布吉站 → 深圳地铁3号线（老街换1号线）→ 罗湖站（约35～40分）｜4～5 CNY", k: "刷微信/支付宝深圳地铁乘车码，周六清晨人少顺畅。" },
+      { t: "07:20～08:20", n: "罗湖口岸通关", p: "must", r: "深圳边检＋香港入境（预留40～60分）｜0 CNY", k: "持通行证+签注走电子通道最快；纯护照+赴日机票走人工免签过境（最多7天）。提前备好游客八达通或港铁乘车码。" },
+      { t: "08:20～09:20", n: "港铁东铁线赴尖沙咀", p: "must", r: "罗湖站 → 东铁线 → 红磡换屯马线 → 尖东站（约50分）｜八达通 43.5 HKD（单程票 46 HKD）", k: "也可坐东铁至金钟换荃湾线至尖沙咀。过关后切换香港流量。" },
+      { t: "09:20～09:45", n: "尖沙咀寄存行李", p: "must", r: "K11 MUSEA / 海港城 / 尖沙咀站附近寄存柜或门店｜约 40～60 HKD", k: "记清关门时间与取包路线，最好靠近弥敦道 A21 巴士站。" },
+      { t: "09:45～10:30", n: "港式茶餐厅早午餐", p: "rec", r: "华嫂冰室 / 兰芳园 / 祥兴记｜约 55～75 HKD", k: "热奶茶＋菠萝油/通粉回血，10点左右排队较短。" },
+      { t: "10:30～11:45", n: "维多利亚港＋星光大道", p: "must", r: "沿梳士巴利花园步行至星光大道（约1.2km）｜0 HKD", k: "机位：李小龙/麦兜铜像、IFC＋中银港岛天际线全景、K11 MUSEA 观景平台。" },
+      { t: "11:45～13:00", n: "天星小轮体验 / 钟楼", p: "opt", r: "尖沙咀天星码头 ⇄ 中环/湾仔（单程约4～6.5 HKD，约8分）｜可选约 13 HKD", k: "海港城海运大厦露天观景台免费必去；若 N37 晚点或下雨则省略天星小轮。" },
+      { t: "13:00～14:30", n: "午餐＋室内休整充电", p: "rec", r: "厚福街 / 海港城烧腊饭或云吞面｜约 65～85 HKD", k: "给手机和充电宝充满电（羽田过夜需要满电！）。" },
+      { t: "14:30～15:15", n: "取行李＋液体/重量终检", p: "must", r: "返回寄存点取包｜按需补货湿巾润唇膏", k: "再查重量（≤7kg）及液体规定（单瓶≤100ml装透明袋，超过必须托运或丢弃！）。" },
+      { t: "15:15～16:40", n: "尖沙咀→香港国际机场 T2", p: "must", r: "首选城巴 A21（金马伦道/中间道→机场T2，约60～75分）｜34.6 HKD；防堵备选：九龙站机场快线（约22分）｜105 HKD", k: "15:30前必须上车！若导航显示 A21 拥堵延误超25分，立刻转九龙站机场快线止损保命！" },
+      { t: "16:40～17:30", n: "T2 U岛值机托运称重", p: "must", r: "香港国际机场二号客运大楼（T2）U岛 HK Express 柜台｜0 HKD", k: "提前3小时开柜，18:55严格关柜。" },
+      { t: "17:30～18:45", n: "出境安检＋APM捷运→T1候机", p: "must", r: "乘免费 APM 旅客捷运赴 T1 登机区（留20分）｜晚餐约 70～100 HKD", k: "过安检后免费灌满保温杯热水（机上不免费供水）。" },
+      { t: "18:55～19:55", n: "登机与 UO628 起飞", p: "must", r: "最晚 19:25 关登机口｜19:55 HKT 起飞 → 00:45 JST 抵羽田 T3", k: "飞行约3h50m（日本快1小时），戴耳塞眼罩补觉。" }
+    ],
+    pass: "单程使用游客八达通刷港铁与 A21 最省；不要买香港全日通。",
+    backup: "若遇暴雨无法逛星光大道，转入 K11 MUSEA / 海港城室内连廊用餐休息，保证 15:30 准时赴机场。",
+    links: [
+      { label: "实景：维多利亚港", url: "https://commons.wikimedia.org/wiki/Category:Victoria_Harbour" },
+      { label: "实景：星光大道", url: "https://commons.wikimedia.org/wiki/Category:Avenue_of_Stars" },
+      { label: "Google Maps 星光大道", url: "https://www.google.com/maps/search/?api=1&query=Avenue+of+Stars+Hong+Kong" }
+    ]
+  },
+  {
+    id: "d03", num: "DAY 03", date: "1月24日", short: "1/24", weekday: "周日", city: "羽田→横滨",
+    phase: "kanto", theme: "海港百年建筑、下午必补觉与摩天轮夜景",
+    hotel: "APA 横滨湾大厦酒店（待确认，约319 CNY）", sunset: "16:58 JST", temp: "10°C / 2°C",
+    costLabel: "≈ 225 CNY（不含住宿）",
+    costDetail: "交通 563 JPY（≈23 CNY）｜门票 1,000 JPY（≈42 CNY）｜餐饮约 3,850 JPY（≈160 CNY）",
+    alert: { type: "info", html: "<strong>重要变更：</strong>横滨地标塔 69F「Sky Garden」展望台自2025年12月31日起因大规模修缮<strong>暂停营业</strong>（预计2028年后重开），今日仅外观建筑，高空夜景交给 <strong>Cosmo Clock 21</strong> 与 <strong>大栈桥免费屋顶</strong>。" },
+    route: [
+      { n: "羽田机场 T3", jp: "00:45抵/候始发", t: "start" },
+      { n: "横滨站", jp: "京急05:26→蒲田换", e: "约30分 / 370 JPY" },
+      { n: "马车道/APA", jp: "港未来线寄存", e: "6分 / 193 JPY" },
+      { n: "港见丘·元町", jp: "山下公园/中华街", e: "步行" },
+      { n: "大栈桥·红砖", jp: "15:00回酒店补觉", e: "步行" },
+      { n: "Cosmo Clock", jp: "万国桥夜景", t: "end" }
+    ],
+    rows: [
+      { t: "00:45～02:00", n: "抵达羽田 T3 入境", p: "must", r: "边检（刷 Visit Japan Web）→ 海关 → 2F 到着大厅｜0 JPY", k: "在2F 7-11 或 ATM 取少量零钱硬币，核对 IC 卡余额（先充≥2,000 JPY）。" },
+      { t: "02:00～05:05", n: "羽田 T3 深夜休整", p: "must", r: "免费：2F/3F/4F 长椅休息（备好外套、行李贴身）；热饮饭团约 450 JPY", k: "付费备用：泉天空之汤 24h（约4,800 JPY+深夜费，预算紧不推荐）。设 04:55 闹钟。" },
+      { t: "05:05～06:00", n: "乘京急周日始发赴横滨", p: "must", r: "羽田空港第3ターミナル駅 → 京急 05:26 急行印西牧の原行（参考）→ 京急蒲田换本线 → 横浜駅（约28～35分）｜IC 370 JPY", k: "备选 05:34 / 05:44 / 05:51，同样京急蒲田换乘；车厢人少可闭眼小憩。" },
+      { t: "06:00～06:25", n: "横滨站→APA酒店寄存", p: "must", r: "みなとみらい線 → 馬車道駅（4番口步行3分）｜IC 193 JPY（现金200）", k: "前台免费办理入住当日行李寄存（仅当日免费，禁存贵重品/冷链）。" },
+      { t: "06:25～07:45", n: "晨间热食早餐与回血", p: "rec", r: "马车道/樱木町 24h 松屋 / すき家 / コメダ珈琲(7点后)｜550～700 JPY", k: "坐满1小时吃热牛肉饭喝热饮，等约 06:48 日出天亮再出发！" },
+      { t: "07:45～08:30", n: "象鼻公园→山下公园→港见丘", p: "rec", r: "清晨沿海步行约2.8km（40分，0 JPY）；省力可在元町・中華街駅 6番口坐电梯直上山！", k: "清晨港口空镜极美，几乎无游客。" },
+      { t: "08:30～09:30", n: "港见丘公园＆西洋馆外观", p: "rec", r: "展望台全天免费；部分西洋馆 09:30 免费开放", k: "俯拍横滨海湾大桥与清晨金光海面；冬季风大戴手套围巾。" },
+      { t: "09:30～10:30", n: "元町商店街", p: "rec", r: "下坡步行约10分（小店10:00后开）｜0 JPY", k: "老牌面包店 Uchiki Pan / Pompadour 买热面包尝鲜。" },
+      { t: "10:30～11:30", n: "山下公园＆冰川丸外观", p: "rec", r: "步行10分抵海滨长廊｜免费（入船内另300 JPY，可选）", k: "此时顺光拍摄冰川丸邮轮与蓝天海湾。" },
+      { t: "11:30～13:00", n: "横滨中华街 午餐", p: "must", r: "步行5分经善邻门/朝阳门｜王府井生煎包/肉包或定食约 1,400～1,600 JPY", k: "11:30刚开门避开周日排队高峰。" },
+      { t: "13:00～14:00", n: "大栈桥国际客轮码头", p: "must", r: "步行约12分至屋顶「鲸鱼背」木质平台｜全天免费 0 JPY", k: "横滨第一免费神机位：360°同框港未来天际线＋红砖＋摩天轮＋大桥！拍完撤进大厅取暖。" },
+      { t: "14:00～15:00", n: "横滨红砖仓库", p: "must", r: "步行约8～10分（1号馆10～19点、2号馆11～20点）｜免费入内", k: "逛文创杂货喝热可可，对称红砖外墙很复古。" },
+      { t: "15:00～17:15", n: "返回 APA 酒店入住＋补觉", p: "must", r: "步行10分回酒店（15:00起入住，取包）｜0 JPY", k: "千万不要硬扛！洗热水澡＋酒店4F免费大浴场＋实实在在睡1.5～2小时，满血迎接 16:58 日落夜景！" },
+      { t: "17:15～18:15", n: "万国桥→港未来21→地标塔外观", p: "must", r: "步行约8分经万国桥→汽车道→Queen's Square｜0 JPY", k: "黄金蓝调机位（17:00～17:45）：万国桥拍摩天轮＋地标塔＋运河倒影。地标塔展望台暂闭仅拍外观。" },
+      { t: "18:15～19:00", n: "Cosmo Clock 21 摩天轮", p: "must", r: "よこはまコスモワールド（周日11:00～22:00，最晚21:45，周四休）｜1,000 JPY", k: "约15分钟一圈，透明与普通车厢同价（普通玻璃划痕少更通透）。" },
+      { t: "19:00～20:30", n: "港未来晚餐＋返回酒店", p: "rec", r: "World Porters / 樱木町家系拉面或蛋包饭｜约 1,300～1,500 JPY", k: "步行10分回 APA 酒店早睡，明日开启东京暴走。" }
+    ],
+    pass: "全天市内仅乘港未来线单程 193 JPY，纯刷 IC 卡最划算！切勿买 460 JPY 港未来一日券或 500 JPY 巴士券。",
+    backup: "雨天/强风：缩减港见丘，改逛杯面博物馆（500 JPY）与红砖仓库/World Porters 室内连廊；摩天轮停运改大栈桥室内落地窗赏景。",
+    links: [
+      { label: "实景：港未来21", url: "https://commons.wikimedia.org/wiki/Category:Minato_Mirai_21" },
+      { label: "实景：红砖仓库", url: "https://commons.wikimedia.org/wiki/Category:Yokohama_Red_Brick_Warehouse" },
+      { label: "Google Maps 万国桥机位", url: "https://www.google.com/maps/search/?api=1&query=Bankoku+Bridge+Yokohama" }
+    ]
+  },
+  {
+    id: "d04", num: "DAY 04", date: "1月25日", short: "1/25", weekday: "周一", city: "横滨→东京东部",
+    phase: "kanto", theme: "浅草晴空塔下町、东大与秋叶原银座",
+    hotel: "WISE OWL HOSTELS SHIBUYA（已订）", sunset: "16:59 JST", temp: "9.5°C / 2.5°C",
+    costLabel: "≈ 366 CNY（不登晴空塔 279）",
+    costDetail: "交通约 1,870 JPY + 涩谷寄存 900 JPY（≈115 CNY）｜晴空塔 2,100 JPY（≈87 CNY）｜餐饮约 3,950 JPY（≈164 CNY）",
+    alert: { type: "warn", html: "<strong>周一避坑提醒：</strong>① 上野公园绝大多数博物馆<strong>周一休馆</strong>，仅户外散步＋阿美横丁；② <strong>WISE OWL 青旅官方不提供入住前行李寄存</strong>，务必先在 <strong>涩谷站</strong> 存大件行李（或用 Multi-Ecube / ecbo cloak）！" },
+    route: [
+      { n: "APA横滨酒店", jp: "马车道/横滨站", t: "start" },
+      { n: "涩谷站寄存", jp: "直通东横线480 JPY", e: "约40分 / 存900 JPY" },
+      { n: "晴空塔·押上", jp: "半藏门线直达", e: "32分 / 252 JPY" },
+      { n: "浅草寺", jp: "浅草线或步行20分", e: "178 JPY" },
+      { n: "谷中银座→上野", jp: "巴士210+JR 146", e: "东大本乡步行" },
+      { n: "秋叶原→东京站", jp: "JR山手146→银座", e: "银座线回涩谷178" },
+      { n: "WISE OWL青旅", jp: "井之头→神泉", t: "end" }
+    ],
+    rows: [
+      { t: "07:15～08:00", n: "起床退房＋便利店早餐", p: "must", r: "APA 退房（最晚10:00，建议08:00退房避峰）｜约 500 JPY", k: "核对插头、充电器、护照有无遗落。" },
+      { t: "08:00～08:45", n: "横滨马车道→涩谷站", p: "must", r: "马车道站 港未来线直通东急东横线 → 渋谷駅（免换乘约38～42分，IC约480 JPY）｜备选横滨→JR湘南新宿线440 JPY", k: "拖大箱选直通车少一次上下楼换乘最省心。" },
+      { t: "08:45～09:15", n: "涩谷站寄存大行李", p: "must", r: "渋谷ちかみち地下/JR八公口/ヒカリエ大型储物柜｜约 900 JPY/天（特大1,600）", k: "用 Multi-Ecube 查空柜；备选冷门站神泉/池尻大桥或 ecbo cloak（约800 JPY/天）。拍下柜号和位置照片！" },
+      { t: "09:15～09:50", n: "涩谷→押上（晴空塔）", p: "must", r: "东京地铁 半藏门线直通 押上(スカイツリー前)駅（约32分）｜IC 252 JPY", k: "一觉补觉。" },
+      { t: "09:50～11:15", n: "东京晴空塔（或仅外部倒影）", p: "opt", r: "09:00～22:00｜浮动票价：350m甲板网购 1,800～3,600 JPY（现场另加+500 JPY！）｜预算按 2,100 JPY（不登塔 0 JPY）", k: "必去十间桥拍河面倒影！如想省钱可直接外部打卡，把高空预算留给明日 SHIBUYA SKY。" },
+      { t: "11:15～11:30", n: "押上→浅草", p: "must", r: "都营浅草线（1站，约3分）｜IC 178 JPY；或天气好经隅田川步道桥步行20分（0 JPY）", k: "步行一路顺光拍吾妻桥＋朝日啤酒大楼＋晴空塔。" },
+      { t: "11:30～12:45", n: "浅草寺・仲见世通", p: "must", r: "境内24h免费（本堂06:30～17:00）｜0 JPY", k: "雷门→仲见世通（波罗包/人形烧）→宝藏门→本堂；隐藏免费机位：对面浅草文化观光中心 8F 展望台俯拍全景！" },
+      { t: "12:45～13:15", n: "浅草→谷中银座", p: "rec", r: "都营巴士 草63/都08 至日暮里站（约20分）｜IC 210 JPY", k: "西口经「夕阳阶梯」步入猫街老巷。" },
+      { t: "13:15～14:30", n: "谷中银座 午餐与下町漫步", p: "rec", r: "复古商店街（11:00～18:00）｜炸牛肉饼约300 JPY＋荞麦/定食总约 1,100～1,300 JPY", k: "周一有少数小店休息，停留≤60分，超14:00直接跳上野。" },
+      { t: "14:30～15:20", n: "上野公园＆阿美横丁", p: "must", r: "JR山手线 日暮里→上野駅（4分，146 JPY）｜零食药妆参考 500 JPY", k: "博物馆周一多闭馆，逛不忍池＋阿美横丁热闹氛围即可（伴手礼建议放大阪再买！）。" },
+      { t: "15:20～16:15", n: "东京大学本乡校区", p: "rec", r: "从不忍池西侧步行约15分入园｜0 JPY", k: "拍赤门（留意是否围挡）、安田讲堂、三四郎池；请保持安静勿入教学楼。" },
+      { t: "16:15～17:30", n: "秋叶原电器动漫街", p: "must", r: "本乡三丁目地铁至秋叶原（约178 JPY）或步行22分（0 JPY）｜逛逛免费", k: "16:59 日落霓虹亮起！Radio Kaikan、Yodobashi、骏河屋淘二手；免税需满5,000 JPY带护照。" },
+      { t: "17:30～18:15", n: "东京站丸之内夜景", p: "must", r: "JR山手线 秋叶原→東京駅（4分，146 JPY）｜0 JPY", k: "免费神机位：KITTE 丸之内 6F 屋上庭园俯拍红砖车站全景＋行幸通对称倒影。" },
+      { t: "18:15～19:45", n: "银座夜景＋晚餐", p: "rec", r: "步行10～12分抵银座四丁目｜篝拉面/定食/猪排约 1,400～1,600 JPY", k: "逛12F优衣库与伊东屋文具旗舰店，19:45前务必出发防误青旅23:00入住截止。" },
+      { t: "19:45～20:45", n: "回涩谷取包→入住 WISE OWL", p: "must", r: "银座线 银座→渋谷駅（16分，IC 178 JPY）→ 取包 → 井之头线1站神泉駅（约140 JPY）步8分抵青旅", k: "办理入住（截止23:00），买好明日早餐（450 JPY）。" }
+    ],
+    pass: "纯刷 IC 卡最划算！Tokyo Subway 24h券（2026年3月已涨至 1,000 JPY）不涵盖 JR 与井之头线，补票后比纯刷 IC 卡更贵。",
+    backup: "雨雪删去谷中银座/上野公园，改上野西洋美术馆/东京站地下一番街/银座伊东屋；若累直接从浅草跳东大→秋叶原→东京站。",
+    links: [
+      { label: "实景：浅草寺", url: "https://commons.wikimedia.org/wiki/Category:Sensoji" },
+      { label: "实景：东京晴空塔", url: "https://commons.wikimedia.org/wiki/Category:Tokyo_Skytree" },
+      { label: "Google Maps 十间桥机位", url: "https://www.google.com/maps/search/?api=1&query=Jukkenbashi+Bridge+Tokyo+Skytree" }
+    ]
+  },
+  {
+    id: "d05", num: "DAY 05", date: "1月26日", short: "1/26", weekday: "周二", city: "东京西部",
+    phase: "kanto", theme: "《你的名字》巡礼＋SHIBUYA SKY 日落",
+    hotel: "WISE OWL HOSTELS SHIBUYA（已订）", sunset: "17:00 JST", temp: "9.5°C / 2.5°C",
+    costLabel: "≈ 357 CNY（不含青旅）",
+    costDetail: "交通约 1,007 JPY（≈42 CNY）｜门票 3,900 JPY（新宿御苑500+SHIBUYA SKY 3,400，≈162 CNY）｜餐饮约 3,700 JPY（≈154 CNY）",
+    alert: { type: "warn", html: "<strong>全行程最难抢门票：</strong>SHIBUYA SKY 严格提前 <strong>14 天 00:00 JST</strong> 放票（非4周）！1月26日票 = <strong>2027年1月11日（周一）北京时间 23:00 准点开抢</strong>！15:00后日落/夜景场网购价 <strong>3,400 JPY</strong>（务必带实体护照＋1枚100 JPY硬币存包！）。" },
+    route: [
+      { n: "WISE OWL青旅", jp: "涩谷出发", t: "start" },
+      { n: "须贺神社", jp: "银座→丸之内线", e: "18分 / 209 JPY" },
+      { n: "新宿御苑", jp: "周二开放 500 JPY", e: "步行或178 JPY" },
+      { n: "明治神宫", jp: "千駄ヶ谷→原宿", e: "146 JPY或步行" },
+      { n: "竹下通→表参道", jp: "一路向南步行", e: "午餐休整" },
+      { n: "SHIBUYA SKY", jp: "16:00-16:20入场", e: "日落17:00" },
+      { n: "新宿·歌舞伎町", jp: "思出横丁晚餐", e: "JR往返167×2" },
+      { n: "返回青旅", jp: "神泉/步行", t: "end" }
+    ],
+    rows: [
+      { t: "07:45～08:25", n: "起床早餐＋检查必备件", p: "must", r: "青旅路口便利店/松屋早餐｜约 500 JPY", k: "连住免寄包！轻装出行但必带：护照原件（SHIBUYA SKY核验）＋100 JPY硬币（退还式存包柜）。" },
+      { t: "08:25～09:05", n: "青旅→须贺神社", p: "must", r: "涩谷站 银座线→赤坂见附换丸之内线→四谷三丁目站（3番口步6分）｜IC 209 JPY", k: "清晨人少光线柔，适合拍无人红扶手阶梯。" },
+      { t: "09:05～09:45", n: "须贺神社经典阶梯", p: "must", r: "全天免费（社务所约09:00～17:00）｜0 JPY", k: "《你的名字》片尾取景地！安静住宅区请轻声、勿堵居民通路。" },
+      { t: "09:45～10:15", n: "前往新宿御苑", p: "rec", r: "步行约20分或丸之内线1站至新宿御苑前（IC 178 JPY）", k: "冬季上午暖阳照林间极佳。" },
+      { t: "10:15～11:30", n: "新宿御苑", p: "rec", r: "周二开园（周一休！）；冬季09:00～16:30（16:00截止）｜成人 500 JPY（日本学生证250）", k: "新宿门→大草坪眺望代代木大厦→日本庭园→温暖大温室→千駄ヶ谷门出。" },
+      { t: "11:30～12:00", n: "前往明治神宫", p: "must", r: "千駄ヶ谷→JR至原宿（IC 146 JPY）或穿越北参道步行约20分", k: "原宿南参道入园最气派。" },
+      { t: "12:00～13:00", n: "明治神宫", p: "must", r: "1月通常 06:40～16:20｜境内免费（御苑另500可选）", k: "大木鸟居→奉献清酒桶墙→本殿二拜二拍手一拜。" },
+      { t: "13:00～14:15", n: "原宿竹下通＋午餐", p: "rec", r: "AFURI 柚子盐拉面 / 一兰 / 可丽饼｜约 1,400 JPY", k: "竹下通人多商业化重，体验一圈即可，时间留给表参道。" },
+      { t: "14:15～15:10", n: "表参道漫步", p: "rec", r: "沿大道经表参道 Hills、东急广场万花筒入口一路向南走向涩谷｜0 JPY", k: "步行约15～20分钟直抵涩谷八公口，顺路不折返。" },
+      { t: "15:10～15:55", n: "涩谷十字路口＋忠犬八公像", p: "must", r: "八公口外免费打卡｜0 JPY", k: "提前2分钟进入 Scramble Square 14F 入口电梯准备上楼。" },
+      { t: "16:00～17:45", n: "SHIBUYA SKY（日落+夜景）", p: "must", r: "10:00～22:30｜网购 3,400 JPY（15:00后时段）｜禁带背包/帽/围巾/自拍杆/三脚架上天台", k: "16:15登顶抢拍 SKY EDGE 玻璃角→17:00 日落远眺富士山剪影→17:15蓝调亮灯→45F室内暖气收尾。强风只开室内46F。" },
+      { t: "17:45～18:10", n: "涩谷→新宿", p: "must", r: "JR山手线（外回り）渋谷→新宿（7分）｜IC 167 JPY", k: "出西口步行2分钟即思出横丁。" },
+      { t: "18:10～19:45", n: "思出横丁 晚餐", p: "must", r: "烤鸡肉串/拉面/定食｜约 1,600～1,800 JPY", k: "入座前问清是否有お通し（座位费300～500 JPY）；省钱去西口松乃屋/神座。窄巷勿堵路怼拍店员。" },
+      { t: "19:45～20:45", n: "歌舞伎町夜景（哥斯拉头）", p: "rec", r: "步行6分逛一番街霓虹门、TOHO哥斯拉、东口3D猫｜0 JPY", k: "只在主街拍照，绝不理会任何拉客人员（客引き）！" },
+      { t: "20:45～21:20", n: "返回青旅早睡", p: "must", r: "JR山手线 新宿→渋谷（167 JPY）→ 神泉（140 JPY）/ 步行15分", k: "明天富士山一日游早间集合，今晚务必早睡！" }
+    ],
+    pass: "全天轨道合计约 860～1,007 JPY（多为JR山手线），纯刷 IC 卡最省，勿买 Tokyo Subway 24h券。",
+    backup: "SHIBUYA SKY 若售罄或闭顶，刷退票或订19:00夜景档；免费平替：惠比寿花园广场38F、东京站KITTE 6F、1/29东京都厅。",
+    links: [
+      { label: "实景：涩谷十字路口", url: "https://commons.wikimedia.org/wiki/Category:Shibuya_Crossing" },
+      { label: "实景：明治神宫", url: "https://commons.wikimedia.org/wiki/Category:Meiji_Shrine" },
+      { label: "Google Maps 须贺神社阶梯", url: "https://www.google.com/maps/search/?api=1&query=Suga+Shrine+Yotsuya+Tokyo" }
+    ]
+  },
+  {
+    id: "d06", num: "DAY 06", date: "1月27日", short: "1/27", weekday: "周三", city: "富士山・河口湖",
+    phase: "kanto", theme: "富士山绝景一日游（拼团优先＋自由行对比）",
+    hotel: "WISE OWL HOSTELS SHIBUYA（已订）", sunset: "17:05 JST", temp: "5°C / -6°C",
+    costLabel: "≈ 622 CNY（不含青旅）",
+    costDetail: "市内交通 334 JPY（≈14 CNY）｜拼团约 380 CNY（含缆车则省50 CNY）+ 缆车备选 1,200 JPY｜餐饮约 4,300 JPY（≈178 CNY）",
+    special: "fuji",
+    alert: { type: "warn", html: "<strong>极寒＆罗森新规：</strong>河口湖最低 <strong>-6°C</strong>，务必脚底/后背/手机背面贴暖宝宝！网红罗森（河口湖駅前店）对面步廊有<strong>遮光幕/护栏/警备管制</strong>，严禁闯机动车道，遮挡时改去下吉田日川时计店等合规机位。" },
+    route: [
+      { n: "新宿集合点", jp: "JR山手167 JPY", t: "start" },
+      { n: "新仓山浅间", jp: "五重塔+富士山", e: "大巴1.5-2h" },
+      { n: "日川时计店", jp: "网红罗森合规拍", e: "随团" },
+      { n: "天上山缆车", jp: "2026价1,200 JPY", e: "河口湖畔" },
+      { n: "大石公园", jp: "湖景富士山", e: "大巴返程2-2.5h" },
+      { n: "新宿解散", jp: "晚餐→回青旅167", t: "end" }
+    ],
+    rows: [
+      { t: "06:30～07:05", n: "起床穿齐保暖＋早餐", p: "must", r: "羽绒服＋发热内衣＋帽手套＋暖宝宝｜便利店约 500 JPY", k: "-6°C 下手机掉电极快，充电宝贴身放内衣口袋保暖。" },
+      { t: "07:05～07:45", n: "青旅→新宿集合点", p: "must", r: "步行→涩谷→JR山手线→新宿西口集合点｜IC 167 JPY", k: "拼团过时不候且不退款！提前15分钟到场找导游牌签到。" },
+      { t: "08:00～09:50", n: "新宿→河口湖/富士吉田", p: "must", r: "中央自动车道大巴（约1h50m）｜含团费（约380 CNY ≈ 9,150 JPY）", k: "车上补觉；近大月段留意右侧前方富士山初现。" },
+      { t: "09:50～10:50", n: "新仓山浅间公园（五重塔）", p: "must", r: "攀爬 398 级台阶（15～20分，冬季留意暗冰）｜免费", k: "经典明信片五重塔＋白雪富士山！慢爬留足下山集合时间。" },
+      { t: "10:50～11:30", n: "日川时计店 / 下吉田本町通", p: "rec", r: "随车停靠｜免费", k: "严格站在人行道绿灯时抓拍，服从现场交通引导员指挥。" },
+      { t: "11:30～12:15", n: "网红罗森便利店", p: "opt", r: "随车停靠｜热饮零食约 400 JPY", k: "若河口湖駅前店当天设遮蔽幕，勿强拍，遵守警备秩序并改在开阔处远拍。" },
+      { t: "12:15～13:20", n: "河口湖午餐（馎饦面）", p: "must", r: "山梨乡土名物 ほうとう 南瓜味增粗面｜约 1,600 JPY", k: "室内回暖补血顺便手机充电。" },
+      { t: "13:20～14:35", n: "天上山富士山全景缆车", p: "must", r: "08:30～17:00（末班下山17:20，冬季强风积雪会停）｜2026年11月新价：往返 1,200 JPY（单程800）", k: "山顶兔子神社与绝景秋千（另付费）；若排队>40分且集合紧，果断改为湖边散步。" },
+      { t: "14:35～15:45", n: "河口湖・大石公园", p: "must", r: "北岸免费开放｜自然生活馆蓝莓冰淇淋约 500 JPY", k: "湖畔木栈道下午斜光立体感极强，拍完进室内暖气休息。" },
+      { t: "15:45～18:30", n: "返程新宿解散", p: "must", r: "16:00～16:30 发车（中央道晚高峰易微堵，约18:15～19:00抵）｜已含团费", k: "带点小零食车上垫肚子。" },
+      { t: "18:30～20:00", n: "新宿晚餐＋回青旅", p: "rec", r: "牛锅/拉面/日高屋/松乃屋约 1,300 JPY｜JR山手回涩谷 167 JPY", k: "洗热水澡早睡，准备明后两天市区线与退房打包。" }
+    ],
+    pass: "一日游拼团约 350～450 CNY 已包往返大巴跨区接驳，性价比高于单买特急富士回游（往返8,400+当地交通≈11,100 JPY）。",
+    backup: "出发前48h查 tenki.jp 与河口湖直播：若全天雨雪零能见度且团支持免费退，果断改去镰仓＋江之岛一日游（往返交通约1,800 JPY）或东京室内美术馆！",
+    links: [
+      { label: "实景：河口湖富士山", url: "https://commons.wikimedia.org/wiki/Category:Lake_Kawaguchiko_views_of_Mount_Fuji" },
+      { label: "Google Maps 大石公园", url: "https://www.google.com/maps/search/?api=1&query=Oishi+Park+Kawaguchiko" }
+    ]
+  },
+  {
+    id: "d07", num: "DAY 07", date: "1月28日", short: "1/28", weekday: "周四", city: "东京港区・台场",
+    phase: "kanto", theme: "国立新美术馆、东京塔与东京湾夜景",
+    hotel: "WISE OWL HOSTELS SHIBUYA（已订）", sunset: "17:02 JST", temp: "9.5°C / 2.5°C",
+    costLabel: "≈ 268 CNY（不含青旅）",
+    costDetail: "交通约 1,215 JPY（≈50 CNY）｜东京塔 1,500 JPY（≈62 CNY；麻布台咖啡另1,100）｜餐饮约 3,750 JPY（≈156 CNY）",
+    alert: { type: "warn", html: "<strong>麻布台 Hills 变更：</strong>森JPタワー 33F Sky Lobby 已<strong>取消免费公众开放</strong>！现须消费 34F「Sky Room Cafe & Bar」（约 600 JPY 饮品＋500 JPY 服务费＝最低 1,100 JPY 起）。预算党推荐免费神机位：<strong>增上寺 / 芝公园 / 六本木けやき坂</strong>。" },
+    route: [
+      { n: "涩谷站", jp: "银座→千代田线", t: "start" },
+      { n: "国立新美术馆", jp: "乃木坂直通178 JPY", e: "步行10分" },
+      { n: "六本木→麻布台", jp: "けやき坂远望塔", e: "步行14+15分" },
+      { n: "东京塔", jp: "150m 1,500 JPY", e: "步行7分" },
+      { n: "增上寺·芝公园", jp: "步至新桥15-18分", e: "百合鸥号325 JPY" },
+      { n: "台场自由女神", jp: "日落17:02/高达", e: "临海线534 JPY" },
+      { n: "涩谷青旅", jp: "直通埼京线", t: "end" }
+    ],
+    rows: [
+      { t: "08:15～09:05", n: "起床早餐（多睡半小时）", p: "rec", r: "青旅附近便利店/咖啡｜约 550 JPY", k: "带齐防风外套与围巾（台场傍晚海风极冷）。" },
+      { t: "09:05～09:40", n: "涩谷→乃木坂", p: "must", r: "银座/半藏门线→表参道换千代田线→乃木坂（6番口直通美术馆）｜IC 178 JPY", k: "地下无缝直通不怕冷。" },
+      { t: "09:40～11:00", n: "国立新美术馆", p: "rec", r: "周四开馆（周二休）；10:00～18:00｜建筑与大厅免费（特展另购约1,500～2,200）", k: "拍波浪玻璃幕墙与倒锥形咖啡座，1F暖气大厅歇脚。" },
+      { t: "11:00～11:45", n: "六本木新城＆けやき坂", p: "rec", r: "步行约10分｜0 JPY", k: "经典长焦机位：摩天楼夹着东京塔！无需花2,200登52F展望台。" },
+      { t: "11:45～13:00", n: "麻布台 Hills＋午餐", p: "opt", r: "步行14分；中庭免费（34F咖啡需≥1,100 JPY）｜周边午餐约 1,300 JPY", k: "拍波浪绿植建筑外观；如不追求齐平塔视角可省下咖啡钱。" },
+      { t: "13:00～14:30", n: "东京塔 Main Deck", p: "must", r: "步行15分｜09:00～23:00（最晚22:30）｜150m 成人 1,500 JPY（Top Deck 约3,300无需多花）", k: "下午登塔避开傍晚排长队，打卡透明地板。" },
+      { t: "14:30～15:30", n: "增上寺＆芝公园", p: "must", r: "步行7分｜境内免费（09:00～17:00）", k: "朱红大殿＋背后铁塔东京塔同框，及芝公园草坪/王子酒店旁林荫道。" },
+      { t: "15:30～16:00", n: "前往新桥站（抢前排）", p: "must", r: "经大门站步行15～18分（或地铁1站178 JPY）", k: "无人驾驶百合鸥号务必抢最前排玻璃视野！" },
+      { t: "16:00～16:30", n: "百合鸥号穿越彩虹大桥", p: "must", r: "ゆりかもめ 新橋→台場駅（14分）｜IC 325 JPY（现金330）", k: "卡点17:02日落前！360°环线上桥俯瞰金色东京湾！" },
+      { t: "16:30～17:45", n: "台场自由女神像（日落蓝调）", p: "must", r: "Aqua City 外平台全天免费｜0 JPY", k: "16:45～17:30 拍自由女神＋彩虹大桥＋远景东京塔三同框！拍完进室内取暖。" },
+      { t: "17:45～18:30", n: "实物大独角兽高达立像", p: "must", r: "DiverCity 2F 广场免费｜整点灯光/变身秀（常见17:30/18:00/19:00等）", k: "以现场时间公告牌为准。" },
+      { t: "18:30～19:45", n: "台场暖身晚餐", p: "rec", r: "DiverCity / Aqua City 美食广场拉面/猪排/蛋包饭｜约 1,400 JPY", k: "看完19:00变身秀后启程返回。" },
+      { t: "19:45～20:30", n: "台场→直通回涩谷", p: "must", r: "東京テレポート駅 临海线直通 JR埼京线 → 渋谷駅（约21～25分）｜IC 534 JPY（现金540）", k: "免换乘直达比百合鸥号回头快20分钟！回青旅提前打包行李准备明日退房。" }
+    ],
+    pass: "跨东京地铁＋百合鸥号（单程，买820一日券亏）＋临海线独立运营，纯刷 IC 卡最划算！",
+    backup: "大风/雨天转室内：东京塔＋DiverCity 高达广场购物＋丰洲 TeamLab Planets（提前订票约3,800～4,200 JPY）。",
+    links: [
+      { label: "实景：东京塔", url: "https://commons.wikimedia.org/wiki/Category:Tokyo_Tower" },
+      { label: "实景：彩虹大桥", url: "https://commons.wikimedia.org/wiki/Category:Rainbow_Bridge,_Tokyo" },
+      { label: "Google Maps 增上寺机位", url: "https://www.google.com/maps/search/?api=1&query=Zojo-ji+Temple+Tokyo+Tower" }
+    ]
+  },
+  {
+    id: "d08", num: "DAY 08", date: "1月29日", short: "1/29", weekday: "周五", city: "东京→夜行大巴",
+    phase: "kanto", theme: "筑地、皇居外苑、神保町下北泽与免费光影秀",
+    hotel: "东京→大阪 夜行大巴（三列独立，≤300 CNY）", sunset: "17:03 JST", temp: "9.5°C / 2.5°C",
+    costLabel: "日常 ≈ 247 CNY（夜巴单列 300）",
+    costDetail: "交通约 1,347 JPY + 新宿封顶寄存 900 JPY（≈93 CNY）｜门票 0 JPY｜餐饮约 3,700 JPY（≈154 CNY）",
+    alert: { type: "warn", html: "<strong>周五三重注意：</strong>① <strong>皇居东御苑周一/周五闭园</strong>，今日不入内，仅游皇居外苑二重桥；② WISE OWL 退房不收行李，请直接存去今晚夜巴发车点（优先 <strong>バスタ新宿</strong>），且<strong>避开 4F 每2小时计费的终端柜</strong>，改找 JR 南口按日封顶柜！③ 夜巴三列席提前1个月放票（<strong>12月29日前后</strong>开抢）。" },
+    route: [
+      { n: "青旅退房", jp: "11:00前/建议08:15", t: "start" },
+      { n: "新宿封顶寄存", jp: "JR南口900 JPY", e: "JR 167 JPY" },
+      { n: "筑地场外市场", jp: "大江户线272 JPY", e: "早午餐" },
+      { n: "日比谷·皇居外苑", jp: "日比谷线178", e: "三田线178" },
+      { n: "神保町古书街", jp: "咖喱午餐/喫茶", e: "新宿线+小田急385" },
+      { n: "下北泽古着", jp: "小田急直回167", e: "17:05抵都厅" },
+      { n: "都厅展望+光影秀", jp: "全免费! 17:30首场", e: "取包登巴" },
+      { n: "バスタ新宿", jp: "21:45-23:15发车", t: "end" }
+    ],
+    rows: [
+      { t: "07:30～08:15", n: "退房检查与分装过夜包", p: "must", r: "WISE OWL 11:00前退房（建议08:15走）｜0 JPY", k: "把洗漱包、眼罩耳塞、颈枕、拖鞋单独装小袋带上大巴。" },
+      { t: "08:15～08:55", n: "前往大巴站封顶寄存行李", p: "must", r: "JR山手 涩谷→新宿南口（IC 167 JPY）｜按日封顶柜约 900 JPY（若东京站发车则存八重洲地下）", k: "防坑：バスタ新宿 4F 部分按每2h扣费（存一天超1,500 JPY），请找 JR 南口地下「1日最大」或 ecbo cloak（约800）。" },
+      { t: "08:55～09:30", n: "新宿→筑地场外市场", p: "must", r: "都营大江户线 新宿→築地市場駅（23分，A1口）｜IC 272 JPY", k: "早上最活跃、食材最新鲜。" },
+      { t: "09:30～11:00", n: "筑地场外市场 早午餐", p: "must", r: "05:00～14:00 活跃免费｜玉子烧/牛杂盖饭/海鲜丼约 1,600～1,900 JPY", k: "多数摊位仅收现金；站店门口吃完勿边走边吃。" },
+      { t: "11:00～11:20", n: "筑地→日比谷", p: "rec", r: "东京地铁 日比谷线 築地→日比谷駅（6分）｜IC 178 JPY", k: "A10/A14口直出。" },
+      { t: "11:20～12:45", n: "日比谷公园＆皇居外苑", p: "rec", r: "全免费 0 JPY（周五皇居东御苑闭园不入内）", k: "拍护城河丸之内大楼背景＋二重桥（メガネ橋＋正门铁桥）。" },
+      { t: "12:45～13:05", n: "日比谷→神保町", p: "rec", r: "都营三田线 日比谷→神保町駅（6分）｜IC 178 JPY", k: "A1/A6口出即古书街核心。" },
+      { t: "13:05～14:40", n: "神保町古书街＋咖喱午餐", p: "rec", r: "三省堂/昭和喫茶｜黑咖喱猪排/Bondy/共荣堂约 1,300 JPY", k: "进旧书店勿拍内页与店员；冬季喫茶喝热手冲极治愈。" },
+      { t: "14:40～15:15", n: "神保町→下北泽", p: "rec", r: "都营新宿线→新宿换小田急线（急行）→下北沢駅（约25分）｜IC 约385 JPY", k: "大学生必爱文艺宝地。" },
+      { t: "15:15～16:45", n: "下北泽古着街", p: "rec", r: "BONUS TRACK / Reload / 二手古着店｜免费逛", k: "16:45务必返程，死盯 17:03 日落＋17:30 光影秀！" },
+      { t: "16:45～17:05", n: "下北泽→新宿", p: "must", r: "小田急小田原线（急行）直达新宿（7～10分）｜IC 167 JPY", k: "走西口暖气地下通道直通都厅。" },
+      { t: "17:05～18:10", n: "东京都厅免费展望台＋光影秀", p: "must", r: "南展望室（09:30～21:30，1/29正常开放）免费＋都民广场 17:30/18:00「TOKYO Night & Light」投影秀免费！", k: "全东京最强免费组合！202m俯瞰日落蓝调＋吉尼斯巨幕建筑投影秀（站广场多穿一层）。" },
+      { t: "18:10～19:45", n: "新宿压轴晚餐＋洗漱换装", p: "must", r: "炸猪排/乌冬/鸟贵族/松屋｜约 1,600 JPY", k: "在 NEWoMan/Lumine 洗漱刷牙，换宽松长裤＋厚袜准备上夜巴。" },
+      { t: "19:45～21:15", n: "咖啡厅充电＋取包补给", p: "must", r: "21:00前取出大行李，便利店买明早面包温水", k: "确认大巴发车楼层与站台编号，提前20分钟候车。" },
+      { t: "21:30～22:30", n: "登车赴大阪（夜行大巴）", p: "must", r: "三列独立座椅，次晨06:15～07:30抵梅田/难波/天王寺｜预算 ≤300 CNY", k: "车内暖气较干，戴口罩润唇膏拉好遮光帘。" }
+    ],
+    pass: "跨 JR＋都营＋东京地铁＋小田急四家公司，纯刷 IC 卡（1,347 JPY）最省！",
+    backup: "遇雨缩皇居外苑，改三菱一号馆/丸之内地下街→神保町大型书店→都厅展望台；若满柜立刻搜 ecbo cloak。",
+    links: [
+      { label: "实景：二重桥", url: "https://commons.wikimedia.org/wiki/Category:Nij%C5%ABbashi" },
+      { label: "实景：东京都厅", url: "https://commons.wikimedia.org/wiki/Category:Tokyo_Metropolitan_Government_Building_No.1_(1991)" },
+      { label: "Google Maps バスタ新宿", url: "https://www.google.com/maps/search/?api=1&query=Busta+Shinjuku" }
+    ]
+  },
+  {
+    id: "d09", num: "DAY 09", date: "1月30日", short: "1/30", weekday: "周六", city: "京都",
+    phase: "kansai", theme: "伏见稻荷与清水祇园经典古都线（夜巴机动版）",
+    hotel: "Hotel Pivot 新今宫（已订）", sunset: "17:19 JST", temp: "9°C / 1°C",
+    costLabel: "≈ 300 CNY（不含酒店）",
+    costDetail: "交通约 1,790 JPY（≈74 CNY）｜门票 1,300 JPY（清水寺500+可选高台寺800，≈54 CNY）｜餐饮约 4,150 JPY（≈172 CNY）",
+    alert: { type: "info", html: "<strong>夜巴后防崩盘策略：</strong>优先保住 <strong>🔴 伏见稻荷（至奥社折返勿登顶）、清水寺、三年坂/二年坂、八坂塔、花见小路</strong>；体能不足<strong>立刻删掉 ⚪ 高台寺（2026已涨至800 JPY）</strong>与八坂神社入内！" },
+    route: [
+      { n: "大阪夜巴下车", jp: "御堂筋→动物园前", t: "start" },
+      { n: "Hotel Pivot", jp: "免费寄包+热早饭", e: "JR 200+京阪 480" },
+      { n: "伏见稻荷大社", jp: "奥社折返", e: "京阪→清水五条 220" },
+      { n: "清水寺", jp: "500 JPY", e: "下坡步行" },
+      { n: "三年坂→八坂塔", jp: "可选高台寺800", e: "花见小路" },
+      { n: "锦市场·鸭川", jp: "日落17:19", e: "阪急+地铁 650" },
+      { n: "Hotel Pivot入住", jp: "好好睡一觉", t: "end" }
+    ],
+    rows: [
+      { t: "06:30～07:20", n: "大阪抵达→Hotel Pivot 寄包", p: "must", r: "梅田/难波乘御堂筋线→動物園前駅（IC 190～240 JPY）步3分｜24h前台免费寄存", k: "大厅洗漱换轻装；询问前台大阪宿泊税（房费≥5,000 JPY/晚须另付 200 JPY/晚）。" },
+      { t: "07:20～08:05", n: "暖胃早餐休息", p: "rec", r: "新今宫旁 松屋 / なか卯 / すき家｜约 550 JPY", k: "吃热乌冬/味噌汤清醒。" },
+      { t: "08:05～09:20", n: "新今宫→京都伏见稻荷", p: "must", r: "JR大阪环状线→京橋（200 JPY）换京阪本线（特急转准急）→伏見稲荷駅（480 JPY）｜约70分", k: "京阪特急舒适有座，途中补觉40分钟。" },
+      { t: "09:20～10:45", n: "伏见稻荷大社＆千本鸟居", p: "must", r: "全天免费（授与所08:30～16:30）｜0 JPY", k: "拍千本鸟居→奥社奉拜所（轻重石）果断折返！不要登顶省1小时脚力。" },
+      { t: "10:45～11:15", n: "伏见稻荷→清水五条", p: "must", r: "京阪本线 伏見稲荷→清水五条（7分，IC 220 JPY）→ 缓坡步行约18分", k: "周六东山公交（230 JPY）极堵，步行通常更快。" },
+      { t: "11:15～12:30", n: "清水寺", p: "must", r: "06:00～18:00｜成人 500 JPY（免预约）", k: "仁王门→三重塔→清水舞台→奥之院回望全景→音羽瀑布（只喝一股）。" },
+      { t: "12:30～13:30", n: "三年坂→二年坂→八坂塔＋午餐", p: "must", r: "顺坡步行零折返｜亲子丼/拉面/荞麦约 1,400 JPY", k: "法观寺八坂塔西侧石板街仰拍经典五重塔。" },
+      { t: "13:30～14:30", n: "高台寺（可选）", p: "opt", r: "09:00～17:00｜2026调价后成人 800 JPY", k: "疲惫时优先跳过，改为二年坂抹茶拿铁坐歇30分钟。" },
+      { t: "14:30～15:30", n: "八坂神社＆祇园・花见小路", p: "rec", r: "免费｜严禁追拍艺伎/闯入挂禁拍牌私巷", k: "仅在主街远拍木造町家外观。" },
+      { t: "15:30～16:45", n: "锦市场", p: "rec", r: "10:00～17:00/18:00（16:00前抵达防收摊）｜小吃约 800 JPY", k: "严禁边走边吃，立食/店门口吃完丢垃圾；偏游客向尝1～2样即可。" },
+      { t: "16:45～17:35", n: "鸭川暮色", p: "rec", r: "四条大桥/三条大桥河畔（日落17:19）｜0 JPY", k: "冬风凉，停留20～30分钟感受古都松弛时刻。" },
+      { t: "17:35～19:00", n: "河原町晚餐", p: "rec", r: "新京极/先斗町明码标价小店/猪排/回转寿司｜约 1,400 JPY", k: "避开18点地铁下班高峰。" },
+      { t: "19:00～20:15", n: "京都→大阪新今宫入住", p: "must", r: "阪急京都线 京都河原町→淡路换堺筋线→動物園前駅（约66分）｜IC 650 JPY（阪急410+地铁240）", k: "办理入住洗热水澡，连熬两晚后睡个舒服整觉！" }
+    ],
+    pass: "跨 JR＋京阪＋阪急＋地铁，纯刷 IC 卡（1,790 JPY）最划算！",
+    backup: "雨天改为京都文化博物馆＋新京极/锦市场带顶街＋京都站拉面小路；太累直接砍掉伏见稻荷，11点直奔清水寺→祇园。",
+    links: [
+      { label: "实景：伏见稻荷大社", url: "https://commons.wikimedia.org/wiki/Category:Fushimi_Inari-taisha" },
+      { label: "实景：清水寺", url: "https://commons.wikimedia.org/wiki/Category:Kiyomizu-dera" },
+      { label: "Google Maps 八坂塔机位", url: "https://www.google.com/maps/search/?api=1&query=Yasaka+Pagoda+Hokanji+Kyoto" }
+    ]
+  },
+  {
+    id: "d10", num: "DAY 10", date: "1月31日", short: "1/31", weekday: "周日", city: "大阪",
+    phase: "kansai", theme: "大阪周游券超值全城精华线",
+    hotel: "Hotel Pivot 新今宫（已订）", sunset: "17:22 JST", temp: "9.5°C / 2.5°C",
+    costLabel: "≈ 355 CNY（不含酒店）",
+    costDetail: "大阪周游券 1日电子版 3,500 JPY（包全天地铁+5项目！≈145 CNY）｜餐饮约 5,050 JPY（≈210 CNY）",
+    special: "osaka",
+    alert: { type: "tip", html: "<strong>狂省 2,320～4,320 JPY 核心动作：</strong>购买 <strong>大阪周游券 1日电子版（3,500 JPY）</strong>，务必把 <strong>梅田蓝天大厦排在 15:00 前入场（免费！15:00后仅打9折=1,800 JPY）</strong>，同时早去通天阁1F和唐吉诃德1F换好晚间预约券！下方已内置实时对比测算器。" },
+    route: [
+      { n: "Hotel Pivot", jp: "激活周游券QR", t: "start" },
+      { n: "难波八阪神社", jp: "大狮子头免费", e: "步行15分" },
+      { n: "黑门市场", jp: "早午餐", e: "地铁→谷町四丁目" },
+      { n: "大阪城天守阁", jp: "券免 1,200", e: "地铁→东梅田" },
+      { n: "梅田蓝天大厦", jp: "15:00前免 2,000!", e: "地铁→四天王寺" },
+      { n: "四天王寺", jp: "16:00闭门/免500", e: "步行15分" },
+      { n: "通天阁·日本桥", jp: "券免1,500", e: "步行10分" },
+      { n: "道顿堀·心斋桥", jp: "游船免2,000", t: "end" }
+    ],
+    rows: [
+      { t: "07:30～08:15", n: "起床早餐＋激活电子周游券", p: "must", r: "大阪周游券 1day QR（3,500 JPY）｜早饭约 500 JPY", k: "保持手机满电（全天靠扫码进地铁与景区！）。" },
+      { t: "08:15～08:40", n: "酒店→难波八阪神社", p: "must", r: "御堂筋线 動物園前→大国町/难波（含券内）→ 步行6～8分", k: "清晨人少无路人干扰。" },
+      { t: "08:40～09:15", n: "难波八阪神社", p: "must", r: "06:00～17:00（社务所09:00～16:50）｜免费", k: "12m高巨型吸厄狮殿震撼出片。" },
+      { t: "09:15～10:30", n: "黑门市场 早午餐", p: "rec", r: "步行15分｜海鲜/关东煮/草莓大福约 1,500～1,800 JPY", k: "偏游客价，选明码标价老店避高价切片刺客。" },
+      { t: "10:30～10:55", n: "黑门→大阪城公园", p: "must", r: "日本橋(堺筋线)→堺筋本町换中央线→谷町四丁目(含券内)步8分", k: "从大手门或樱门直进本丸最省腿。" },
+      { t: "10:55～12:25", n: "大阪城公园＆天守阁", p: "must", r: "09:00～18:00｜原价 1,200 JPY → 周游券免费！", k: "西之丸庭园同样免费拍倒影；电梯直达8F逐层往下最快。" },
+      { t: "12:25～13:00", n: "大阪城→梅田＋午餐", p: "must", r: "谷町线 谷町四丁目→東梅田（含券内）｜地下街午餐约 1,100 JPY", k: "控制40分吃完，死盯 15:00 免费红线！" },
+      { t: "13:00～14:55", n: "梅田商圈＋梅田蓝天大厦", p: "must", r: "步行10～12分至39F核销｜原价 2,000 JPY → 15:00前入场周游券免费！", k: "务必 14:00～14:20 前刷 QR 进场！360°露天环形超震撼，顺逛地下复古「滝见小路」。" },
+      { t: "14:55～15:25", n: "梅田→四天王寺", p: "rec", r: "谷町线 東梅田→四天王寺前夕陽ヶ丘（含券内，17分）步5分", k: "冬季 16:00 闭门！务必 15:30 前入。" },
+      { t: "15:25～16:05", n: "四天王寺", p: "rec", r: "冬季 08:30～16:00｜中心伽蓝原价500＋庭园300 → 周游券免费！", k: "朱红五重塔与石庭；若超15:40直接跳过赴新世界。" },
+      { t: "16:05～17:15", n: "新世界＆通天阁换预约券", p: "must", r: "步行15分｜09:00～21:45｜原价 1,500 JPY（2026年4月新价）→ 周游券免费（需1F换时间预约券！）", k: "若周日换到的是18:30/19:00晚场刚好拍夜景！先逛街区＋日本桥再回来登塔（距酒店仅5分）。" },
+      { t: "17:15～18:30", n: "日本桥电器街", p: "rec", r: "步行10分抵でんでんタウン（11:00～20:00）｜免费逛", k: "关西秋叶原，二手模型谷子比心斋桥便宜。" },
+      { t: "18:30～20:45", n: "道顿堀游船＆跑男牌＆心斋桥", p: "must", r: "唐吉诃德1F河畔柜台换 とんぼりリバークルーズ（原价2,000 → 周游券免费！）｜章鱼烧/大阪烧晚餐约 1,800 JPY", k: "若游船晚场兑完，在戎桥拍跑男牌倒影即可；回酒店前顺路登通天阁（如已换晚券）。" },
+      { t: "20:45～21:10", n: "返回酒店", p: "must", r: "御堂筋线 心斋桥/难波→動物園前（含券内，5分）步3分", k: "放好战利品早睡，明日宇治＋奈良三市联游！" }
+    ],
+    pass: "见上方实时测算器：吃满 15:00 前梅田蓝天＋大阪城＋通天阁＋四天王寺＋游船，较 Enjoy Eco+单买省 4,320 JPY、较纯 IC 卡省 4,940 JPY！",
+    backup: "雨天可将黑门/心斋桥室内化，并增加券内免费项目大阪历史博物馆或 HEP FIVE 摩天轮（原价800免费）。",
+    links: [
+      { label: "实景：大阪城", url: "https://commons.wikimedia.org/wiki/Category:Osaka_Castle" },
+      { label: "实景：道顿堀", url: "https://commons.wikimedia.org/wiki/Category:Dotonbori" },
+      { label: "实景：通天阁", url: "https://commons.wikimedia.org/wiki/Category:Tsutenkaku" },
+      { label: "Google Maps 梅田蓝天大厦", url: "https://www.google.com/maps/search/?api=1&query=Umeda+Sky+Building+Osaka" }
+    ]
+  },
+  {
+    id: "d11", num: "DAY 11", date: "2月1日", short: "2/1", weekday: "周一", city: "宇治→奈良",
+    phase: "kansai", theme: "茶香平等院、东大寺小鹿与夕阳石灯笼",
+    hotel: "Hotel Pivot 新今宫（已订）", sunset: "17:22 JST", temp: "9°C / 1°C",
+    costLabel: "≈ 347～376 CNY（不含酒店）",
+    costDetail: "交通 2,560 JPY（≈106 CNY）｜门票 1,800 JPY（+春日700可选，≈75～104 CNY）｜餐饮约 4,000 JPY（含鹿仙贝，≈166 CNY）",
+    alert: { type: "info", html: "<strong>三大硬核核查：</strong>① <strong>平等院凤凰堂内部</strong>2026年10月16日起每场限流缩至 <strong>35 人</strong>（09:10起发时间券，进门第一时间抢！）；② <strong>东大寺大佛殿（800 JPY）仅收现金！</strong>；③ <strong>奈良交通巴士</strong>市内均一 <strong>250 JPY/次</strong>。" },
+    route: [
+      { n: "动物园前站", jp: "堺筋线 9分", t: "start" },
+      { n: "北浜站", jp: "240 JPY", e: "京阪特急→中书岛" },
+      { n: "京阪宇治站", jp: "转宇治线 480 JPY", e: "平等院/上神社/抹茶" },
+      { n: "JR宇治→奈良", jp: "都路快速29分", e: "510 JPY" },
+      { n: "东大寺·奈良公园", jp: "巴士250 JPY", e: "石灯笼参道" },
+      { n: "春日大社", jp: "巴士250回JR", e: "大和路快速 830" },
+      { n: "JR新今宫", jp: "直达35-40分", t: "end" }
+    ],
+    rows: [
+      { t: "07:00～07:45", n: "起床早餐＋备足现金硬币", p: "must", r: "便利店/松屋约 500 JPY｜确认随身 ≥3,000 JPY 现金硬币", k: "穿轻便耐脏鞋（防鹿粪石子）。" },
+      { t: "07:45～08:05", n: "动物园前→北浜（堺筋线）", p: "must", r: "Osaka Metro 堺筋线（约9分）｜IC 240 JPY", k: "地下通道步行3分换乘京阪北浜站。" },
+      { t: "08:05～09:05", n: "北浜→中书岛→宇治（京阪）", p: "must", r: "京阪本线特急→中書島换京阪宇治线→宇治駅（约55分）｜480 JPY", k: "双层车厢免费坐视野极好（参考每10～15分一班）。" },
+      { t: "09:05～09:30", n: "宇治桥＆表参道", p: "rec", r: "过宇治桥（紫式部像）抵平等院表参道｜0 JPY", k: "清晨静谧薄雾拍宇治川。" },
+      { t: "09:30～11:15", n: "平等院（凤凰堂＋凤翔馆）", p: "must", r: "庭园08:45～17:30｜庭园+凤翔馆 700 JPY＋凤凰堂内部 300 JPY（09:10发券每场35人！）", k: "一进门先排凤凰堂内部券！等待时拍阿字池10元硬币同款倒影＋逛温暖凤翔馆国宝。" },
+      { t: "11:15～12:00", n: "宇治上神社", p: "rec", r: "经喜撰桥→橘岛→朝雾桥步12分（09:00～16:30）｜免费", k: "世界遗产日本最古本殿，求可爱兔兔签。" },
+      { t: "12:00～13:05", n: "宇治抹茶美食午餐", p: "must", r: "中村藤吉平等院店 / 伊藤久右卫门 / 抹茶荞麦面｜约 1,800 JPY", k: "若排超30分立刻换邻近老铺，确保赶 13:15～13:30 JR 班次！" },
+      { t: "13:05～13:50", n: "JR宇治→奈良（都路快速）", p: "must", r: "步行10分至 JR 宇治 → みやこ路快速直达 JR 奈良（仅29分！）｜IC 510 JPY", k: "务必看清「みやこ路快速」，普通车需45～50分钟。" },
+      { t: "13:50～14:15", n: "JR奈良→东大寺南大门", p: "must", r: "奈良交通巴士（东口外回り）→東大寺大仏殿前（10分）｜均一 250 JPY", k: "也可沿三条通步20～25分钟。" },
+      { t: "14:15～15:45", n: "奈良公园→南大门→东大寺", p: "must", r: "鹿仙贝 200 JPY｜东大寺大佛殿 08:00～17:00｜800 JPY（仅现金！）", k: "喂完摊双手示意没有防鹿顶咬；低角度拍南大门仁王像与大佛殿。" },
+      { t: "15:45～16:50", n: "石灯笼参道→春日大社", p: "must", r: "步20分｜参道免费｜御本殿特别参拜 700 JPY（冬季约16:30截止，可选）", k: "16:00～16:45 夕阳斜照青苔与 3,000 座石灯笼，静谧绝美！" },
+      { t: "16:50～17:30", n: "春日大社→JR奈良站", p: "must", r: "奈良交通巴士 春日大社本殿→JR奈良（15分）｜均一 250 JPY", k: "日落 17:22，避开摸黑穿过鹿群。" },
+      { t: "17:30～18:20", n: "JR大和路快速→新今宫", p: "must", r: "JR 奈良站 大和路快速直达 新今宮駅（35～40分）｜IC 830 JPY", k: "免换乘直抵酒店门口！" },
+      { t: "18:20～19:45", n: "新世界/天王寺晚餐", p: "rec", r: "串炸だるま/八重胜/天王寺Mio｜约 1,500 JPY", k: "早歇迎接明日神户明石长线。" }
+    ],
+    pass: "跨地铁＋京阪＋JR＋奈良巴士（2,560 JPY），纯刷 IC 卡最划算！",
+    backup: "雨天重点逛凤翔馆＋东大寺大佛殿/博物馆＋三条通室内逛店，提前回大阪逛梅田/天王寺。",
+    links: [
+      { label: "实景：平等院", url: "https://commons.wikimedia.org/wiki/Category:By%C5%8Dd%C5%8D-in" },
+      { label: "实景：东大寺", url: "https://commons.wikimedia.org/wiki/Category:T%C5%8Ddai-ji" },
+      { label: "实景：春日大社", url: "https://commons.wikimedia.org/wiki/Category:Kasuga_Taisha" },
+      { label: "Google Maps 平等院", url: "https://www.google.com/maps/search/?api=1&query=Byodoin+Temple+Uji" }
+    ]
+  },
+  {
+    id: "d12", num: "DAY 12", date: "2月2日", short: "2/2", weekday: "周二", city: "舞子・神户",
+    phase: "kansai", theme: "明石海峡大桥、神大与神户港无折返夜景",
+    hotel: "Hotel Pivot 新今宫（已订）", sunset: "17:26 JST", temp: "9°C / 2.5°C",
+    costLabel: "≈ 366 CNY（不含酒店）",
+    costDetail: "交通 2,760 JPY（≈115 CNY）｜门票 1,950 JPY（舞子250+桥科500+港塔1,200，≈81 CNY）｜餐饮约 4,100 JPY（≈170 CNY）",
+    special: "kobe",
+    alert: { type: "tip", html: "<strong>2月2日（周二）利好：</strong>① 舞子海上步道仅10～3月第2个周一闭馆，<strong>周二正常开（平日仅 250 JPY）</strong>！② 桥的科学馆周一闭馆，<strong>周二同样开</strong>！③ 2027年南京町春节祭在2/7与2/11～14，今日红灯笼已挂起却<strong>避开爆挤人潮</strong>！" },
+    route: [
+      { n: "新今宫", jp: "大阪换快速960", t: "start" },
+      { n: "舞子·明石大桥", jp: "步道250/桥科500", e: "JR→六甲道 410" },
+      { n: "神户大六甲台", jp: "巴士36往返 460", e: "JR→三ノ宮 180" },
+      { n: "三宫(北野可选)", jp: "生田神社/商业街", e: "单向下坡步行" },
+      { n: "南京町·旧居留地", jp: "小吃/复古建筑", e: "步行8分" },
+      { n: "神户港塔", jp: "日落17:26/1,200", e: "步行8分" },
+      { n: "Harborland夜景", jp: "JR神戸回新今宫750", t: "end" }
+    ],
+    rows: [
+      { t: "07:15～07:55", n: "起床早餐＋防风全副武装", p: "must", r: "便利店/松屋约 500 JPY｜帽子手套防风衣必穿", k: "舞子海峡风力是全行程最强区之一！" },
+      { t: "07:55～09:15", n: "新今宫→JR舞子站", p: "must", r: "JR环状线→大阪换JR神戸线「快速」→舞子駅（约75～80分）｜IC 960 JPY", k: "注意新快速不停舞子，须坐快速/普通！过须磨海边坐左侧景观绝美。" },
+      { t: "09:15～10:35", n: "舞子公园＆明石海峡大桥（80分）", p: "must", r: "公园免费｜桥的科学馆（09:15～17:00，周二开，500 JPY，可选）", k: "三大机位：孙文纪念馆青绿亭侧框大桥、桥脚仰拍钢索、石滩低角度拍淡路岛。" },
+      { t: "10:35～11:25", n: "舞子海上步道", p: "rec", r: "09:00～18:00（周二开）｜平日成人 250 JPY", k: "47m高桥桁玻璃丸木桥直望海峡浪涛！强风关闭则改逛桥的科学馆或移情阁。" },
+      { t: "11:25～12:15", n: "舞子→JR六甲道→神户大学", p: "rec", r: "JR快速→六甲道(28分，410 JPY)→市巴士36系統→神大正門前(12分，230 JPY)", k: "在车上穿城不停站，免除陡坡步行！" },
+      { t: "12:15～13:15", n: "神户大学六甲台校区＋简餐", p: "rec", r: "小规模散步免费免预约（严禁入教学楼！）｜午餐约 1,100 JPY", k: "本馆柱廊回望神户市区与大阪湾一线全景。" },
+      { t: "13:15～13:50", n: "神大→三宫", p: "must", r: "市巴士36回六甲道(230 JPY)→JR至三ノ宮(180 JPY)", k: "也可步行15分下坡至阪急六甲乘车至神户三宫(200 JPY)省230。" },
+      { t: "13:50～14:55", n: "北野异人馆街（可选）", p: "opt", r: "步行15分上坡（外观免费；鳞之家10～17点 1,100 JPY）", k: "若午前舞子超时或嫌累，果断放弃北野直接逛三宫休整！" },
+      { t: "14:55～15:35", n: "生田神社＆三宫商业街", p: "rec", r: "冬季07:00～17:00 免费｜Center Gai 吃布丁歇脚", k: "一路单向下坡零折返！" },
+      { t: "15:35～16:25", n: "南京町 下午茶小吃", p: "rec", r: "11:00～18:30 免费逛｜老祥记肉包/可乐饼/小笼包约 900 JPY", k: "提前挂红灯笼有年味又无人挤！" },
+      { t: "16:25～16:55", n: "旧居留地 欧式街拍", p: "rec", r: "南步3分｜石造西洋商馆与傍晚亮灯路灯｜0 JPY", k: "顺路南行卡点港塔日落。" },
+      { t: "16:55～18:05", n: "美利坚公园＆神户港塔（蓝调）", p: "must", r: "BE KOBE地标免费｜港塔09:00～23:00 展望+屋顶 1,200 JPY（仅展望1,000）｜需WEB定时票或空位现场买", k: "屋顶禁行李箱/三脚架/自拍杆/雨伞！订 17:00/17:15 档直击 17:26 蓝调亮灯！" },
+      { t: "18:05～19:15", n: "Harborland 港湾夜景＋晚餐", p: "must", r: "umie Mosaic 海滨栈道免费｜海景晚餐约 1,600～1,900 JPY", k: "从 Mosaic 回望红塔＋白色海洋博物馆＋倒影，神户第一明信片机位！" },
+      { t: "19:15～20:15", n: "JR神户站→返回大阪新今宫", p: "must", r: "步行7分至 JR神戸駅 → 大阪换环状线 → 新今宮（48～55分）｜IC 750 JPY", k: "直接从神户站返大阪，比回三宫省10分钟零折返！" }
+    ],
+    pass: "JR 合计 2,300 JPY＋市巴士36路 460 JPY＝2,760 JPY；无论 JR 一日券(2,800)还是 City Loop(800) 都不划算，纯刷 IC 最省！",
+    backup: "早间舞子大雨则先逛桥的科学馆（室内暖气足）→取消神大直接回三宫/海洋博物馆/umie室内；屋顶停开仅上展望层或免费在 Mosaic 拍。",
+    links: [
+      { label: "实景：明石海峡大桥", url: "https://commons.wikimedia.org/wiki/Category:Akashi-Kaikyo_Bridge" },
+      { label: "实景：神户港塔", url: "https://commons.wikimedia.org/wiki/Category:Kobe_Port_Tower" },
+      { label: "Google Maps 舞子公园", url: "https://www.google.com/maps/search/?api=1&query=Maiko+Park+Akashi+Kaikyo+Bridge" }
+    ]
+  },
+  {
+    id: "d13", num: "DAY 13", date: "2月3日", short: "2/3", weekday: "周三", city: "大阪→香港",
+    phase: "transit", theme: "心斋桥难波采购伴手礼与返程航班",
+    hotel: "香港过渡（视航班抵达时间定，机场或青旅）", sunset: "17:25 JST", temp: "9.5°C / 2.5°C",
+    costLabel: "日常 ≈ 185 CNY（机票预估 1,200）",
+    costDetail: "交通 1,450 JPY（地铁480+南海急行970，≈60 CNY）｜餐饮约 3,000 JPY（≈125 CNY）｜未购返程机票预估 1,200 CNY",
+    alert: { type: "warn", html: "<strong>返程机票未购：</strong>春运前2天务必尽早锁定！常见晚间参考：HK Express UO851（约15:15→18:55）、Peach MM67（约20:30→00:45，<strong>KIX T2需转免费接驳巴士留25分！</strong>）。下表按 <strong>19:30～21:00 晚班模板</strong>，若买15:15班请11:45前出发！" },
+    route: [
+      { n: "Hotel Pivot", jp: "12:00前退房寄包", t: "start" },
+      { n: "心斋桥·难波", jp: "地铁往返 480 JPY", e: "退税购物" },
+      { n: "回酒店取包", jp: "打包称重查免税袋", e: "南海空港急行" },
+      { n: "关西机场 KIX", jp: "43-47分 / 970 JPY", e: "T1或免费巴士→T2" },
+      { n: "返港航班", jp: "KIX → HKG 约4h", t: "end" }
+    ],
+    rows: [
+      { t: "08:15～09:15", n: "睡到自然醒＋退房寄包", p: "must", r: "Hotel Pivot 12:00前退房（建议09:30前办完免费寄包）｜早餐约 500 JPY", k: "提前把衣物压缩打包，留出购物空间。" },
+      { t: "09:15～09:40", n: "酒店→心斋桥", p: "must", r: "御堂筋线 動物園前→心斎橋（7分，IC 240 JPY）", k: "一路向南逛回难波最顺。" },
+      { t: "09:40～12:30", n: "心斋桥・难波 采购伴手礼", p: "must", r: "药妆/唐吉诃德/大丸/Bic Camera（满5,000 JPY未税带护照办免税）", k: "免税消耗品封袋日本境内绝不可拆！单瓶>100ml精华或布丁生巧必须托运，无托运请过安检再买！" },
+      { t: "12:30～13:45", n: "大阪收官午餐", p: "rec", r: "自由轩/一兰/神座/龟王｜约 1,400 JPY", k: "尽量花光日本硬币，留 1,000～2,000 JPY 机场备用。" },
+      { t: "13:45～14:30", n: "回酒店取行李重新装箱", p: "must", r: "难波→动物园前（IC 240 JPY）｜核对充电宝/打火机禁托运", k: "称重确认符合航司限额。" },
+      { t: "14:30～15:30", n: "休整＋确认出发时间锚点", p: "must", r: "晚班20:30起飞可休至16:45；18:30～19:30起飞须15:30准时出发", k: "机场至少预留 ≥2.5 小时（尤其T2廉航需乘巴士）。" },
+      { t: "15:30～16:25", n: "南海电铁→关西国际机场", p: "must", r: "新今宮駅 空港急行直达 関西空港駅（43～47分）｜970 JPY（特急Rapi:t网购1,520，勿上车补票+300惩罚费！）", k: "新今宫直乘免去难波！去 T2 下站乘免费接驳巴士约10分钟。" },
+      { t: "16:25～18:30", n: "值机安检＋机场免税收尾", p: "must", r: "T1/T2 托运安检｜简餐约 1,100 JPY", k: "白色恋人/Royce生巧可在安检后免税店买，不占重量。" },
+      { t: "19:00～23:30", n: "乘机返抵香港", p: "must", r: "KIX → HKG（约4h，香港慢1h）｜预算 1,200 CNY", k: "22:00前到可赶罗湖/24h皇岗大巴回深；深夜到建议 T1 长椅休整或东涌/九龙平价床位。" }
+    ],
+    pass: "南海空港急行 970 JPY 最具性价比（仅比 Rapi:t 慢10分省550 JPY）。",
+    backup: "若南海线临时停运，立刻改乘 JR 关空快速（经天王寺直达，约 1,080 JPY）。",
+    links: [
+      { label: "实景：关西国际机场", url: "https://commons.wikimedia.org/wiki/Category:Kansai_International_Airport" },
+      { label: "Google Maps 南海新今宫站", url: "https://www.google.com/maps/search/?api=1&query=Nankai+Shin-Imamiya+Station+Osaka" }
+    ]
+  },
+  {
+    id: "d14", num: "DAY 14", date: "2月4日", short: "2/4", weekday: "周四", city: "香港→深圳→长沙",
+    phase: "transit", theme: "春运前夕高效过关与高铁返长",
+    hotel: "长沙（家中/站旁住宿）", sunset: "—", temp: "返程",
+    costLabel: "≈ 554 CNY（含高铁估420）",
+    costDetail: "香港过关+深圳地铁约 44 CNY｜深圳北→长沙南高铁约 420 CNY｜长沙地铁 10 CNY｜餐饮约 80 CNY",
+    alert: { type: "warn", html: "<strong>2027年除夕前春运生死线！</strong>2月4日车票于 <strong>2027年1月21日（周四）放票</strong>（参考：西九龙 <strong>08:00</strong>、深圳北 <strong>09:15</strong>，以12306 App为准）。三层兜底：①深圳北→长沙南G车 → ②西九龙直达长沙南 → ③2/4晚间硬卧（保2/5清晨抵长！）。" },
+    route: [
+      { n: "香港市区/机场", jp: "东铁线约45 HKD", t: "start" },
+      { n: "落马洲/罗湖", jp: "过关入深", e: "地铁4号线 5 CNY" },
+      { n: "深圳北站", jp: "留1.5h缓冲", e: "高铁约3h / 420 CNY" },
+      { n: "长沙南站", jp: "地铁2/4号线", t: "end" }
+    ],
+    rows: [
+      { t: "07:30～08:30", n: "退房洗漱＋早餐", p: "must", r: "茶餐厅/便利店约 45 HKD（≈39 CNY）", k: "清点三证（护照、通行证、身份证）及免税袋。" },
+      { t: "08:30～10:30", n: "过关赴深圳北站", p: "must", r: "东铁线→罗湖/落马洲（约43.5～46 HKD）→地铁4号线直达深圳北（25分，5 CNY）", k: "若买西九龙直达高铁（约3.5h/650 CNY）请提前60分完成一地两检。" },
+      { t: "10:30～12:00", n: "深圳北站候车＋午餐", p: "must", r: "预留1.5h缓冲防春运排队｜约 40 CNY", k: "核对闸机与车厢位置。" },
+      { t: "12:00～15:30", n: "深圳北→长沙南（G高铁）", p: "must", r: "二等座参考 390～430 CNY（约2h50m～3h20m）", k: "车上整理照片记账！" },
+      { t: "15:30～晚间", n: "抵长休整吃米粉", p: "rec", r: "长沙地铁 5～10 CNY｜晚餐约 40 CNY", k: "整理伴手礼早睡，明日除夕回家！" }
+    ],
+    pass: "无通票需求；提前15天在 12306 填好乘车人信息并开启候补。",
+    backup: "白天无票立即改抢深圳→广州南→长沙南分段，或 2/4 晚间普速硬卧（2/5 清晨 06:00～08:30 抵长沙站）。",
+    links: [
+      { label: "Google Maps 深圳北站", url: "https://www.google.com/maps/search/?api=1&query=Shenzhen+North+Railway+Station" }
+    ]
+  },
+  {
+    id: "d15", num: "DAY 15", date: "2月5日", short: "2/5", weekday: "周五・除夕", city: "长沙→老家",
+    phase: "transit", theme: "除夕中午前抵长、17:00前顺利到家",
+    hotel: "家中（除夕团圆）", sunset: "—", temp: "除夕返家",
+    costLabel: "按回老家车程另计",
+    costDetail: "长沙→老家城际/高铁/大巴费用未含在 10,000 元日本旅行预算内",
+    alert: { type: "tip", html: "<strong>硬性时间锚点：</strong>最迟 <strong>12:00 前在长沙</strong>，建议 <strong>12:00～13:00 前启程回老家</strong>，稳保 <strong>17:00 前到家吃年夜饭！</strong>" },
+    route: [
+      { n: "长沙（站/住处）", jp: "最迟12:00前到位", t: "start" },
+      { n: "城际/高铁/顺风车", jp: "留足除夕路况缓冲", e: "中午启程" },
+      { n: "老家", jp: "17:00前顺利抵家!", t: "end" }
+    ],
+    rows: [
+      { t: "08:00～10:30", n: "整理伴手礼（或夜车抵长）", p: "must", r: "检查易碎礼盒/生巧｜若乘保底夜卧清晨06:00～08:30抵长沙站", k: "核查返老家车票时刻与出城路况。" },
+      { t: "10:30～12:30", n: "启程返回老家", p: "must", r: "城际/高铁/汽车（按实际购票）", k: "除夕午后出城可能微堵，宁早勿晚！" },
+      { t: "12:30～17:00", n: "抵达老家・圆满收官", p: "must", r: "分享照片与伴手礼｜备份导出本日志 JSON", k: "记得关闭日本 eSIM 及不再需要的自动续费订阅。" }
+    ],
+    pass: "无。",
+    backup: "若2/5早间天气导致高速缓行，优先改乘省内高铁/城际铁路直达。",
+    links: []
+  }
+];
+
+const BOOKINGS = [
+  { id: "b1", title: "确认 1/24 APA 横滨湾大厦酒店", deadline: "2026-12-28T23:59:00+08:00", when: "本周内（12/22—12/28）", urgent: true, note: "约 319 CNY，确认后可免费当日寄存行李。" },
+  { id: "b2", title: "购买 2/3 大阪关西→香港 返程机票", deadline: "2026-12-28T23:59:00+08:00", when: "本周内尽快锁定", urgent: true, note: "正处除夕前春运，注意 KIX T1/T2 与托运额（预算1,200 CNY）。" },
+  { id: "b3", title: "抢订 1/29→30 东京→大阪夜行大巴", deadline: "2026-12-29T09:00:00+08:00", when: "2026-12-29 前后", urgent: true, note: "三列独立座椅，优先选バスタ新宿 22:00～23:15 发车，目标 ≤300 CNY。" },
+  { id: "b4", title: "预订 1/27 富士山一日游＋神户港塔＋流量/保险", deadline: "2027-01-05T23:59:00+08:00", when: "12月底—1月初", urgent: false, note: "确认一日游含大石公园+罗森+缆车且支持天气退改；神户港塔选 2/2 17:00。" },
+  { id: "b5", title: "12306 抢 1/22 长沙→深圳东（V3209/N37）硬卧", deadline: "2027-01-08T15:45:00+08:00", when: "2027-01-08（参考15:45）", urgent: true, note: "提前15天放票！预先在12306填好信息并挂候补。" },
+  { id: "b6", title: "准点抢 1/26 SHIBUYA SKY 日落档！", deadline: "2027-01-11T23:00:00+08:00", when: "2027-01-11 23:00 CST", urgent: true, note: "＝日本1月12日 00:00 JST！抢 16:00 或 16:20（3,400 JPY），3分钟内售罄！" },
+  { id: "b7", title: "买晴空塔网购票 + 大阪周游券 + 换日元现金", deadline: "2027-01-16T20:00:00+08:00", when: "2027-01-12—16", urgent: false, note: "银行换 30,000～40,000 JPY（含硬币）；大阪周游券 1day 3,500 JPY。" },
+  { id: "b8", title: "12306 抢 2/4 返程高铁（春运除夕前！）", deadline: "2027-01-21T08:00:00+08:00", when: "2027-01-21（08:00/09:15）", urgent: true, note: "西九龙约08:00 / 深圳北约09:15，必挂候补＋备好2/4晚硬卧兜底！" }
+];
+
+const PACKING_CATS = [
+  { key: "docs", label: "📄 证件与重要票据", items: [
+    "护照原件（有效期>6个月）+ 日本签证页打印备份",
+    "港澳通行证 + 有效香港签注（与护照双保险）",
+    "中国居民身份证原件（12306进出站必备）",
+    "Visit Japan Web 入境＋海关双 QR 码截图",
+    "往返机票、三家酒店日文地址确认单、夜巴/一日游电子票",
+    "学生证原件 / ISIC（部分景点可询优惠）",
+    "Visa/Mastercard 银行卡 + 约 200 HKD + 30,000～40,000 JPY 现金与硬币"
+  ]},
+  { key: "winter", label: "🧥 冬季防寒穿搭（0～10°C / 富士山 -6°C）", items: [
+    "防风防水羽绒服（台场/大栈桥/舞子海风极硬）",
+    "发热内衣 2～3 套 + 抓绒/毛衣（室内暖气足，洋葱式穿搭）",
+    "防水防滑旧运动鞋/徒步鞋（日行2万步，禁穿新鞋）",
+    "毛线帽、触屏保暖手套、厚围巾、厚羊毛袜",
+    "暖宝宝 10～15 片（后背+脚底+贴手机背面防低温关机）",
+    "润唇膏 + 护手霜（日本冬季极干）"
+  ]},
+  { key: "tech", label: "📱 电子设备与交通卡", items: [
+    "手机 + 日本两扁插充电头（100V通用）",
+    "充电宝（≤100Wh，严禁托运！）+ 快充线",
+    "Apple 钱包开通 Suica/ICOCA（预充 3,000～5,000 JPY）",
+    "已装 App：Google Maps / Yahoo!乗換案内 / ecbo cloak / Google Translate / 12306",
+    "已购日本 11 天流量 eSIM / SIM 卡 + 卡针"
+  ]},
+  { key: "care", label: "🛌 夜巴红眼神器与常备药", items: [
+    "U型颈枕 + 遮光眼罩 + 隔音耳塞 + 轻便折叠拖鞋",
+    "小支牙刷牙膏 + 湿巾 + 保湿喷雾（硬卧/羽田/夜巴三连回血）",
+    "保温杯（过安检后免费接热水保命！）+ 轻量折叠伞",
+    "感冒药、退烧止痛药、肠胃药、晕车药（富士山盘山/夜巴）",
+    "创可贴与防磨脚贴（暴走刚需）"
+  ]}
+];
+
+const HOTELS = [
+  { name: "APA Hotel & Resort Yokohama Bay Tower", cn: "横滨湾大厦 APA 酒店", dates: "1月24日—25日（1晚）", status: "候选待确认 · 约 319 CNY", time: "入住 15:00 起 ｜ 退房 10:00 前", luggage: "✅ 免费寄存（仅限入住当日与退房当日，1F礼宾/自助存包）", station: "港未来线 马车道站 4番口步3分", tax: "横滨目前无宿泊税", warn: false },
+  { name: "WISE OWL HOSTELS SHIBUYA", cn: "涩谷 WISE OWL 青旅（青叶台4-9-10）", dates: "1月25日—29日（4晚）", status: "已预订", time: "入住 16:00—23:00 ｜ 退房 11:00 前", luggage: "⛔ 官方明确不可寄存（入住前/退房后均不收！务必用车站寄存柜或 ecbo cloak）", station: "井之头线 神泉站步8分 / 田园都市 池尻大桥站步7分 / JR涩谷站步15分", tax: "东京2027年4月前旧规：<10,000 JPY 免税（0 JPY）", warn: true },
+  { name: "Hotel Pivot Shin-Imamiya Ekimae", cn: "新今宫站前 Hotel Pivot", dates: "1月30日—2月3日（4晚）", status: "已预订", time: "入住 15:00—25:00 ｜ 退房 12:00 前", luggage: "✅ 免费寄存（24小时前台，入住前/退房后皆可）", station: "JR/南海 新今宫站步2分 / 地铁 动物园前站步3分", tax: "大阪2025.9新规：≥5,000 JPY/晚须付 200 JPY/晚", warn: false }
+];
+
+const RULES = [
+  "✈️ HK Express 值机于2026年5月27日全迁至 <strong>HKG T2（U岛）</strong>，安检后乘 APM 去 T1 登机。",
+  "🏙 横滨地标塔 <strong>Sky Garden</strong> 2025年12月31日起大修停业（预计2028年后重开）。",
+  "🌆 <strong>SHIBUYA SKY</strong> 严格提前 <strong>14天 00:00 JST</strong> 放票；15:00后涨至 <strong>3,400 JPY</strong>。",
+  "🚇 <strong>Tokyo Subway Ticket</strong> 2026年3月起涨价：24h券 800 → <strong>1,000 JPY</strong>。",
+  "🗼 <strong>麻布台 Hills 33F</strong> 取消免费开放，须消费34F咖啡厅（最低约 1,100 JPY 起）。",
+  "🗻 <strong>富士山全景缆车</strong> 2026年11月1日起调价：成人往返 <strong>1,200 JPY</strong>。",
+  "🏯 <strong>大阪城天守阁 1,200 JPY</strong>；<strong>通天阁</strong>2026年4月涨至 <strong>1,500 JPY</strong> 且须换时间预约券。",
+  "⛩ <strong>平等院凤凰堂内部</strong> 2026年10月16日起每场限流由50人缩至 <strong>35人</strong>；东大寺 <strong>仅收现金</strong>。",
+  "🏨 <strong>大阪宿泊税</strong> 2025年9月起免税门槛降至 5,000 JPY（5k～15k 收 <strong>200 JPY/晚</strong>）。"
+];
+
+const CONTINGENCIES = [
+  { cat: "雨雪", title: "东京雨天 / 降雪", plan: "缩减上野公园/谷中银座/皇居外苑/台场户外 → 转入上野西洋美术馆、东京站一番街、银座伊东屋12F/Ginza Six、涩谷PARCO、丰洲 TeamLab。" },
+  { cat: "雨雪", title: "关西雨天 / 降雪", plan: "京都改京都文化博物馆+新京极带顶街+拉面小路；大阪依赖地下街+心斋桥顶棚+历史博物馆；神户改桥的科学馆+三宫Center Gai+海洋博物馆/umie室内。" },
+  { cat: "富士山", title: "1/27 富士山能见度为0 / 暴雪", plan: "提前48h查 tenki.jp 与河口湖直播；若支持免费退团果断取消，改为镰仓＋江之岛一日游（交通往返约1,800 JPY）或东京美术馆日。" },
+  { cat: "闭馆", title: "SHIBUYA SKY 日落售罄/封顶", plan: "刷退票或订 19:00 夜景档；强风仅开放46F室内；免费平替：惠比寿花园广场38F、KITTE 6F、1/29 东京都厅南展望台。" },
+  { cat: "储物柜", title: "涩谷 / 新宿寄存柜全满", plan: "提前查 Multi-Ecube 空柜；涩谷备选相邻冷门站神泉/池尻大桥；全城兜底用 ecbo cloak App 预约门店人工寄包（约800 JPY/天）。" },
+  { cat: "延误", title: "电车停运 / A21堵车 / 南海故障", plan: "1/23香港 A21 延误超25分立即改九龙站机场快线（105 HKD）；2/3南海停运改 JR 关空快速（约1,080 JPY）；日本用 Yahoo!乗換案内查平行私铁。" },
+  { cat: "春运", title: "1/22 或 2/4 火车无票", plan: "准点抢票＋多车次候补；2/4三层兜底：深圳北→长沙南G车 → 西九龙直达长沙南 → 深圳→广州南→长沙南分段 → 2/4晚普速硬卧（2/5清晨抵长）。" }
+];
+
+const BUDGET_TOGGLES = [
+  { id: "skytree", label: "晴空塔登塔 (2,100 JPY)", cur: "JPY", amt: 2100, cat: "tickets", std: true },
+  { id: "fujiRope", label: "富士山缆车自费备选 (1,200 JPY)", cur: "JPY", amt: 1200, cat: "tickets", std: true },
+  { id: "kodaiji", label: "京都高台寺 (800 JPY)", cur: "JPY", amt: 800, cat: "tickets", std: true },
+  { id: "bridgeSci", label: "舞子桥的科学馆 (500 JPY)", cur: "JPY", amt: 500, cat: "tickets", std: true },
+  { id: "azabudai", label: "麻布台34F咖啡 (1,100 JPY)", cur: "JPY", amt: 1100, cat: "tickets", std: false },
+  { id: "kasuga", label: "春日大社特别参拜 (700 JPY)", cur: "JPY", amt: 700, cat: "tickets", std: false },
+  { id: "uroko", label: "北野异人馆鳞之家 (1,100 JPY)", cur: "JPY", amt: 1100, cat: "tickets", std: false },
+  { id: "baggage", label: "往返托运行李额 (+450 CNY)", cur: "CNY", amt: 450, cat: "big", std: false },
+  { id: "hkNight", label: "2/3晚香港过渡青旅 (+220 CNY)", cur: "CNY", amt: 220, cat: "hotel", std: false },
+  { id: "cheapFlight", label: "返程机票大促 (-300 CNY)", cur: "CNY", amt: -300, cat: "big", std: false },
+  { id: "frugalFood", label: "餐饮精控3,400 JPY/日 (-5,550 JPY)", cur: "JPY", amt: -5550, cat: "food", std: false }
+];
+
+const BUDGET_BASE = [
+  { cat: "big", name: "1/22 长沙→深圳东硬卧（V3209/N37）", jpy: 0, hkd: 0, cny: 235, note: "待1/8抢票" },
+  { cat: "big", name: "1/23 深圳东→罗湖(5 CNY)＋东铁＋A21巴士", jpy: 0, hkd: 78.1, cny: 5, note: "八达通估算" },
+  { cat: "big", name: "1/23 香港→羽田 UO628（已购）", jpy: 0, hkd: 0, cny: 826, note: "已付款" },
+  { cat: "big", name: "1/29→30 东京→大阪夜行大巴（三列独立）", jpy: 0, hkd: 0, cny: 300, note: "目标上限" },
+  { cat: "big", name: "2/3 关西机场→香港 返程机票", jpy: 0, hkd: 0, cny: 1200, note: "未购预估" },
+  { cat: "big", name: "2/4 香港→深圳北口岸/东铁＋高铁→长沙南＋长沙地铁", jpy: 0, hkd: 45, cny: 435, note: "春运预估" },
+
+  { cat: "hotel", name: "1/24—25 APA 横滨湾大厦（1晚）", jpy: 0, hkd: 0, cny: 319, note: "候选待确认" },
+  { cat: "hotel", name: "1/25—29 WISE OWL 涩谷（4晚，已订）", jpy: 0, hkd: 0, cny: 1050, note: "按市价暂估" },
+  { cat: "hotel", name: "1/30—2/3 Hotel Pivot 新今宫（4晚，已订）", jpy: 0, hkd: 0, cny: 1300, note: "按市价暂估" },
+  { cat: "hotel", name: "大阪宿泊税（200 JPY × 4晚）", jpy: 800, hkd: 0, cny: 0, note: "前台现付" },
+
+  { cat: "transit", name: "日本11天全部轨道/巴士＋涩谷新宿2次寄存", jpy: 16696, hkd: 0, cny: 0, note: "不含1/31周游券" },
+  { cat: "transit", name: "1/23 香港尖沙咀寄存行李", jpy: 0, hkd: 50, cny: 0, note: "约2～6小时" },
+
+  { cat: "tickets", name: "基础必去门票＋富士山团(9,150 JPY)＋大阪周游券(3,500 JPY)", jpy: 22800, hkd: 0, cny: 0, note: "含摩天轮/御苑/Sky/塔/清水/平等院/东大寺/舞子/港塔" },
+
+  { cat: "food", name: "1/22 长沙＋2/4 返程餐饮", jpy: 0, hkd: 0, cny: 130, note: "" },
+  { cat: "food", name: "1/23 香港餐食", jpy: 0, hkd: 210, cny: 0, note: "" },
+  { cat: "food", name: "日本11天餐饮（标准日均约3,900 JPY）", jpy: 42950, hkd: 0, cny: 0, note: "含小吃与鹿仙贝" },
+
+  { cat: "misc", name: "日本11天 eSIM流量(70)＋保险(55)＋暖宝宝/杂费(120)", jpy: 0, hkd: 0, cny: 245, note: "" }
+];
+
+const CAT_META = {
+  big: { label: "往返大交通", color: "#1E3A5F" },
+  hotel: { label: "住宿与税费", color: "#3D6E8E" },
+  transit: { label: "市内交通寄存", color: "#2F6B4F" },
+  tickets: { label: "门票/一日游/周游券", color: "#C23B2B" },
+  food: { label: "餐饮美食", color: "#C9961A" },
+  misc: { label: "通讯保险杂费", color: "#7A6F8E" }
+};
+
+/* === LocalStorage State === */
+const STORE_KEY = "jp_winter_2027_log_v1";
+const defaultState = () => ({
+  theme: window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
+  activeDay: "d01",
+  expandAll: false,
+  checks: {},       // { "d01-0": true }
+  diary: {},        // { "d01": { text, mood, spend, updated } }
+  bookings: {},     // { "b1": true }
+  packing: {},      // { "docs-0": true }
+  customPack: [],   // [ { cat, text, id } ]
+  rateJpy: 4.15,    // per 100 JPY
+  rateHkd: 0.856,   // per 1 HKD
+  budgetOpts: Object.fromEntries(BUDGET_TOGGLES.map(t => [t.id, t.std])),
+  osakaOpts: { before15: true, castle: true, tsutenkaku: true, shitennoji: true, cruise: true },
+  fujiMode: "tour",
+  kobeMode: "A"
+});
+
+let state = defaultState();
+try {
+  const raw = localStorage.getItem(STORE_KEY);
+  if (raw) {
+    const parsed = JSON.parse(raw);
+    state = Object.assign(defaultState(), parsed);
+    state.budgetOpts = Object.assign(defaultState().budgetOpts, parsed.budgetOpts || {});
+    state.osakaOpts = Object.assign(defaultState().osakaOpts, parsed.osakaOpts || {});
+  }
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function fmtCNY(v) {
+  return Math.round(v).toLocaleString("zh-CN") + " 元";
+}
+
+function fmtDiff(targetIso) {
+  const now = Date.now();
+  const t = new Date(targetIso).getTime();
+  const diff = t - now;
+  if (diff <= 0) return "已到时间 / 立即确认";
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  if (d > 0) return `${d}天 ${h}小时`;
+  return `${h}小时 ${m}分`;
+}
+
+/* === Theme === */
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("btn-theme").textContent = state.theme === "dark" ? "☀️ 日间" : "🌙 夜间";
+}
+
+/* === Hero Stats === */
+function updateHeroStats() {
+  document.getElementById("stat-countdown").textContent = fmtDiff("2027-01-22T21:08:00+08:00");
+  let totalNodes = 0, doneNodes = 0;
+  DAYS.forEach(d => d.rows.forEach((_, idx) => {
+    totalNodes++;
+    if (state.checks[`${d.id}-${idx}`]) doneNodes++;
+  }));
+  document.getElementById("stat-checkin").textContent = `${doneNodes} / ${totalNodes}`;
+  document.getElementById("stat-checkin-bar").style.width = (totalNodes ? (doneNodes / totalNodes * 100) : 0).toFixed(1) + "%";
+
+  const grand = computeBudget().grand;
+  document.getElementById("stat-budget").textContent = fmtCNY(grand);
+
+  const bTotal = BOOKINGS.length;
+  const bDone = BOOKINGS.filter(b => state.bookings[b.id]).length;
+  document.getElementById("badge-book").textContent = `${bTotal - bDone}项待办`;
+
+  const pAll = getAllPackingItems();
+  const pDone = pAll.filter(i => state.packing[i.id]).length;
+  document.getElementById("stat-prep").textContent = `${bDone + pDone} / ${bTotal + pAll.length}`;
+  document.getElementById("stat-prep-bar").style.width = ((bDone + pDone) / (bTotal + pAll.length) * 100).toFixed(1) + "%";
+}
+
+/* === Render Day Strip === */
+function renderDayStrip() {
+  const el = document.getElementById("day-strip");
+  el.innerHTML = DAYS.map(d => {
+    const total = d.rows.length;
+    const done = d.rows.filter((_, i) => state.checks[`${d.id}-${i}`]).length;
+    const dotCls = done === total && total > 0 ? "done" : (done > 0 ? "partial" : "");
+    const active = !state.expandAll && state.activeDay === d.id ? "active" : "";
+    return `<button class="day-chip ${active}" data-day="${d.id}">
+      <div class="day-chip-top"><span>${d.short} ${d.weekday.replace("・除夕","")}</span><i class="chip-dot ${dotCls}"></i></div>
+      <div class="day-chip-city">${esc(d.city)}</div>
+      <div class="day-chip-sub"><span>${d.num}</span><span class="num">${done}/${total}</span></div>
+    </button>`;
+  }).join("");
+  el.querySelectorAll(".day-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.activeDay = btn.dataset.day;
+      state.expandAll = false;
+      document.getElementById("btn-mode-toggle").textContent = "📑 展开全部15天";
+      saveState();
+      renderDayStrip();
+      renderDays();
+      const target = document.getElementById("card-" + btn.dataset.day);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+}
+
+/* === Special Embedded Panels === */
+function renderSpecial(kind) {
+  if (kind === "fuji") {
+    const m = state.fujiMode;
+    return `<div class="interactive-panel">
+      <h4>🗻 拼团一日游 vs 自由行对比切换
+        <span style="display:flex;gap:6px;">
+          <button class="pill-btn ${m==="tour"?"active":""}" onclick="setFujiMode('tour')">⭐ 方案A 拼团</button>
+          <button class="pill-btn ${m==="diy"?"active":""}" onclick="setFujiMode('diy')">🚌 方案B 自由行备选</button>
+        </span>
+      </h4>
+      <div class="compare-grid">
+        <div class="compare-col ${m==="tour"?"best":""}">
+          <strong>方案A：东京出发一日游拼团（推荐）</strong><br/>
+          费用：约 <strong>350～450 CNY</strong>（不含餐；留意是否含缆车 1,200 JPY）<br/>
+          优势：覆盖 5～6 个跨区机位（新仓山+日川+罗森+缆车+大石公园），上车睡觉下车拍照，不冻等公交。
+        </div>
+        <div class="compare-col ${m==="diy"?"best":""}">
+          <strong>方案B：公共交通自由行（备选执行时刻）</strong><br/>
+          费用：高速巴士往返 4,500～5,000 JPY＋周游巴士 1,500＋缆车 1,200 ≈ <strong>7,200～8,900 JPY (299～369 CNY)</strong>；若改特急富士回游约 <strong>11,100 JPY</strong>。<br/>
+          ${m==="diy" ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);">
+            • 07:30～09:25 新宿高速巴士→河口湖（highwaybus.com 提前1个月订）<br/>
+            • 09:30～10:15 站前罗森合规拍照 → 红线周游巴士<br/>
+            • 10:15～11:45 天上山全景缆车（1,200 JPY）<br/>
+            • 11:45～13:15 不动茶屋馎饦面午餐（约1,500 JPY）<br/>
+            • 13:15～15:30 大石公园＋富士大石ハナテラス咖啡<br/>
+            • 16:00～18:30 返程新宿（务必提前买好回程票！）
+          </div>` : "适合想慢拍大石公园日落或团期满员时切换。"}
+        </div>
+      </div>
+    </div>`;
+  }
+  if (kind === "osaka") {
+    const o = state.osakaOpts;
+    const passCost = 3500 + (o.before15 ? 0 : 1800);
+    const itemsTotal = (o.castle ? 1200 : 0) + (o.before15 ? 2000 : 2000) + (o.tsutenkaku ? 1500 : 0) + (o.shitennoji ? 500 : 0) + (o.cruise ? 2000 : 0);
+    const ecoCost = 620 + itemsTotal;
+    const singleCost = 1240 + itemsTotal;
+    const min = Math.min(passCost, ecoCost, singleCost);
+    return `<div class="interactive-panel">
+      <h4>🎫 大阪周游券 vs Enjoy Eco Card（周日620）实时测算器</h4>
+      <div class="toggle-checks">
+        <label class="toggle-chip"><input type="checkbox" ${o.before15?"checked":""} onchange="toggleOsaka('before15',this.checked)"> 15:00前入梅田蓝天(免2,000)</label>
+        <label class="toggle-chip"><input type="checkbox" ${o.castle?"checked":""} onchange="toggleOsaka('castle',this.checked)"> 大阪城天守阁(1,200)</label>
+        <label class="toggle-chip"><input type="checkbox" ${o.tsutenkaku?"checked":""} onchange="toggleOsaka('tsutenkaku',this.checked)"> 通天阁(1,500)</label>
+        <label class="toggle-chip"><input type="checkbox" ${o.shitennoji?"checked":""} onchange="toggleOsaka('shitennoji',this.checked)"> 四天王寺(500)</label>
+        <label class="toggle-chip"><input type="checkbox" ${o.cruise?"checked":""} onchange="toggleOsaka('cruise',this.checked)"> 道顿堀游船(2,000)</label>
+      </div>
+      <div class="calc-results">
+        <div class="calc-box ${passCost===min?"winner":""}"><div class="lbl">大阪周游券 1日版 ${passCost===min?"🏆最省":""}</div><div class="val num">${passCost.toLocaleString()} JPY</div></div>
+        <div class="calc-box ${ecoCost===min?"winner":""}"><div class="lbl">Enjoy Eco (周日620)+单买 ${ecoCost===min?"🏆最省":""}</div><div class="val num">${ecoCost.toLocaleString()} JPY</div></div>
+        <div class="calc-box ${singleCost===min?"winner":""}"><div class="lbl">纯 IC 卡 + 单买 ${singleCost===min?"🏆最省":""}</div><div class="val num">${singleCost.toLocaleString()} JPY</div></div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px;">当前对比结果：较 Enjoy Eco+单买省 <strong class="num">${(ecoCost - min).toLocaleString()} JPY</strong> ｜ 较纯 IC 卡+单买省 <strong class="num">${(singleCost - min).toLocaleString()} JPY（≈ ${Math.round((singleCost-min)*state.rateJpy/100)} CNY）</strong>；注：若取消勾「15:00前入梅田蓝天」，周游券仍享 9 折（1,800 JPY）。</div>
+    </div>`;
+  }
+  if (kind === "kobe") {
+    const m = state.kobeMode;
+    return `<div class="interactive-panel">
+      <h4>🌉 神户动线策略切换
+        <span style="display:flex;gap:6px;">
+          <button class="pill-btn ${m==="A"?"active":""}" onclick="setKobeMode('A')">⭐ 方案A 早舞子(推荐)</button>
+          <button class="pill-btn ${m==="B"?"active":""}" onclick="setKobeMode('B')">🌅 方案B 午后舞子日落</button>
+        </span>
+      </h4>
+      <div style="font-size:12.5px;color:var(--ink-2);">
+        ${m==="A"
+          ? "<strong>早舞子 → 午神大 → 晚港区（已按你的需求优化）：</strong>上午顺光蓝海拍明石海峡大桥（风相对小且通透），JR直奔六甲道穿城不停站，下午三宫一路单向下坡步行至神户港塔＋Harborland 夜景，JR神戸駅直回大阪！"
+          : "<strong>零铁路折返备选（仅早间舞子大雾时启用）：</strong>上午先赴神户大学＋北野/三宫 → 午后赴舞子拍 <strong>17:26 明石海峡大桥日落点灯</strong> → 返 Harborland 拍神户港塔夜景（20:00前亮灯极美）。"}
+      </div>
+    </div>`;
+  }
+  return "";
+}
+
+window.setFujiMode = (m) => { state.fujiMode = m; saveState(); renderDays(); };
+window.setKobeMode = (m) => { state.kobeMode = m; saveState(); renderDays(); };
+window.toggleOsaka = (k, v) => { state.osakaOpts[k] = v; saveState(); renderDays(); };
+
+/* === Render Days === */
+let activeFilter = "all";
+let searchTerm = "";
+
+function renderDays() {
+  const wrap = document.getElementById("days-container");
+  const list = state.expandAll ? DAYS : DAYS.filter(d => d.id === state.activeDay);
+  const q = searchTerm.trim().toLowerCase();
+
+  wrap.innerHTML = list.map((d) => {
+    const dayIdx = DAYS.findIndex(x => x.id === d.id);
+    const total = d.rows.length;
+    const done = d.rows.filter((_, i) => state.checks[`${d.id}-${i}`]).length;
+    const pct = total ? (done / total * 100) : 0;
+
+    const rowsHtml = d.rows.map((row, idx) => {
+      if (activeFilter !== "all" && row.p !== activeFilter) return "";
+      if (q && !(row.n + row.r + row.k + d.city).toLowerCase().includes(q)) return "";
+      const key = `${d.id}-${idx}`;
+      const checked = !!state.checks[key];
+      const pLabel = row.p === "must" ? "🔴 必去" : (row.p === "rec" ? "🟡 推荐" : "⚪ 可放弃");
+      return `<tr class="row-${row.p} ${checked ? "is-done" : ""}" data-key="${key}">
+        <td class="col-time">
+          <div class="time-wrap">
+            <input type="checkbox" class="chk" data-check="${key}" ${checked ? "checked" : ""} aria-label="打卡 ${esc(row.n)}" />
+            <span class="time-str num">${esc(row.t)}</span>
+          </div>
+        </td>
+        <td class="col-node">
+          <span class="node-title">${esc(row.n)}</span>
+          <span class="p-badge ${row.p}">${pLabel}</span>
+        </td>
+        <td class="col-route route-txt">${esc(row.r)}</td>
+        <td class="col-tip tip-txt">${esc(row.k)}</td>
+      </tr>`;
+    }).join("");
+
+    const routeHtml = d.route.map((st, idx) => {
+      const cls = st.t === "start" ? "start" : (st.t === "end" ? "end" : "");
+      const edge = st.e ? `<div class="route-edge"><div class="route-line"></div><div class="route-edge-txt">${esc(st.e)}</div></div>` : (idx < d.route.length - 1 ? `<div class="route-edge"><div class="route-line"></div></div>` : "");
+      return `<div class="route-node ${cls}"><div class="route-dot"></div><div class="route-name">${esc(st.n)}</div><div class="route-jp">${esc(st.jp || "")}</div></div>${edge}`;
+    }).join("");
+
+    const diaryObj = state.diary[d.id] || { text: "", mood: "", spend: "", updated: "" };
+    const moods = ["✨超棒", "🍜好吃", "📸出片", "🥶好冷", "😵累瘫"];
+    const prevD = dayIdx > 0 ? DAYS[dayIdx - 1] : null;
+    const nextD = dayIdx < DAYS.length - 1 ? DAYS[dayIdx + 1] : null;
+
+    return `<article class="day-card" id="card-${d.id}">
+      <div class="day-head">
+        <div class="day-head-row">
+          <div>
+            <span class="day-num-badge phase-${d.phase}">${d.num} · ${d.date} · ${d.weekday}</span>
+            <h2 class="day-title serif">${esc(d.city)}</h2>
+            <p class="day-theme">${esc(d.theme)}</p>
+          </div>
+          <div class="day-progress-box">
+            <div class="day-progress-text num">打卡 ${done} / ${total}</div>
+            <div class="mini-bar"><i style="width:${pct.toFixed(1)}%"></i></div>
+          </div>
+        </div>
+        <div class="day-meta">
+          <span class="meta-tag hotel">🛏 ${esc(d.hotel)}</span>
+          <span class="meta-tag sunset">🌇 日落 ${esc(d.sunset)}</span>
+          <span class="meta-tag">🌡 ${esc(d.temp)}</span>
+          <span class="meta-tag cost num">💰 ${esc(d.costLabel)}</span>
+        </div>
+      </div>
+
+      <div class="day-body">
+        ${d.alert ? `<div class="callout ${d.alert.type}">${d.alert.html}</div>` : ""}
+
+        <div class="route-box">
+          <div class="route-label"><span>🗺 当日地理线路示意（可左右滑动）</span><span>费用明细：${esc(d.costDetail)}</span></div>
+          <div class="route-track">${routeHtml}</div>
+        </div>
+
+        ${d.special ? renderSpecial(d.special) : ""}
+
+        <table class="timeline-table">
+          <thead>
+            <tr>
+              <th class="col-time">打卡 / 时间窗</th>
+              <th class="col-node">行程节点 &amp; 优先级</th>
+              <th class="col-route">具体乘车 / 步行路线与费用</th>
+              <th>游玩重点与时间把控</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml || `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:18px;">当前筛选条件下无匹配节点</td></tr>`}
+          </tbody>
+        </table>
+
+        <div class="day-foot-grid">
+          <div class="foot-card">
+            <h5>🎫 通票对比 &amp; 应急备选</h5>
+            <div><strong>交通票券：</strong>${esc(d.pass)}</div>
+            <div style="margin-top:6px;"><strong>应急备选：</strong>${esc(d.backup)}</div>
+          </div>
+          <div class="foot-card">
+            <h5>📷 实景图库 &amp; 导航直达</h5>
+            <div style="color:var(--muted);">点击直达真实景点实拍（Wikimedia Commons）与 Google Maps 定位：</div>
+            <div class="link-row">
+              ${d.links.length ? d.links.map(l => `<a class="ext-pill" href="${esc(l.url)}" target="_blank" rel="noopener">↗ ${esc(l.label)}</a>`).join("") : `<span style="color:var(--muted);">今日为收官返家日</span>`}
+            </div>
+          </div>
+        </div>
+
+        <div class="journal-box" data-diary-day="${d.id}">
+          <div class="journal-head">
+            <h5>✍️ 今日旅行手记（${d.short} ${esc(d.city)}）</h5>
+            <div class="mood-row">
+              ${moods.map(m => `<button type="button" class="mood-btn ${diaryObj.mood===m?"active":""}" data-mood="${m}" data-day="${d.id}">${m}</button>`).join("")}
+            </div>
+          </div>
+          <textarea class="journal-textarea" data-diary-text="${d.id}" placeholder="记下今天吃到的惊喜小店、拍到的绝美瞬间、实际花费或下次改进笔记（自动保存至浏览器）…">${esc(diaryObj.text || "")}</textarea>
+          <div class="journal-bottom">
+            <label>今日额外实记消费：<input type="number" class="spend-input num" data-diary-spend="${d.id}" value="${esc(diaryObj.spend || "")}" placeholder="如 1200" /> JPY</label>
+            <span class="saved-badge" id="saved-${d.id}">${diaryObj.updated ? "已保存 · " + diaryObj.updated : "输入即自动保存"}</span>
+          </div>
+        </div>
+
+        ${!state.expandAll ? `<div class="day-nav-footer">
+          ${prevD ? `<button class="btn-outline" onclick="goDay('${prevD.id}')">← ${prevD.short} ${esc(prevD.city)}</button>` : `<span></span>`}
+          ${nextD ? `<button class="btn-primary" onclick="goDay('${nextD.id}')">${nextD.short} ${esc(nextD.city)} →</button>` : `<button class="btn-primary" onclick="switchView('budget')">查看总预算 →</button>`}
+        </div>` : ""}
+      </div>
+    </article>`;
+  }).join("");
+
+  // bind checks
+  wrap.querySelectorAll("[data-check]").forEach(chk => {
+    chk.addEventListener("change", () => {
+      state.checks[chk.dataset.check] = chk.checked;
+      saveState();
+      const tr = chk.closest("tr");
+      if (tr) tr.classList.toggle("is-done", chk.checked);
+      renderDayStrip();
+      updateHeroStats();
+      // update local day progress text
+      const dId = chk.dataset.check.split("-")[0];
+      const dObj = DAYS.find(x => x.id === dId);
+      if (dObj) {
+        const card = document.getElementById("card-" + dId);
+        if (card) {
+          const cnt = dObj.rows.filter((_, i) => state.checks[`${dId}-${i}`]).length;
+          card.querySelector(".day-progress-text").textContent = `打卡 ${cnt} / ${dObj.rows.length}`;
+          card.querySelector(".mini-bar > i").style.width = (cnt / dObj.rows.length * 100).toFixed(1) + "%";
+        }
+      }
+    });
+  });
+
+  // bind diary
+  wrap.querySelectorAll("[data-mood]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.day;
+      const cur = state.diary[id] || { text: "", mood: "", spend: "" };
+      cur.mood = cur.mood === btn.dataset.mood ? "" : btn.dataset.mood;
+      cur.updated = new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
+      state.diary[id] = cur;
+      saveState();
+      btn.parentElement.querySelectorAll(".mood-btn").forEach(b => b.classList.toggle("active", b.dataset.mood === cur.mood));
+      document.getElementById("saved-" + id).textContent = "已保存 · " + cur.updated;
+    });
+  });
+  wrap.querySelectorAll("[data-diary-text]").forEach(ta => {
+    ta.addEventListener("input", () => {
+      const id = ta.dataset.diaryText;
+      const cur = state.diary[id] || { text: "", mood: "", spend: "" };
+      cur.text = ta.value;
+      cur.updated = new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
+      state.diary[id] = cur;
+      saveState();
+      document.getElementById("saved-" + id).textContent = "已保存 · " + cur.updated;
+    });
+  });
+  wrap.querySelectorAll("[data-diary-spend]").forEach(inp => {
+    inp.addEventListener("input", () => {
+      const id = inp.dataset.diarySpend;
+      const cur = state.diary[id] || { text: "", mood: "", spend: "" };
+      cur.spend = inp.value;
+      cur.updated = new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
+      state.diary[id] = cur;
+      saveState();
+      document.getElementById("saved-" + id).textContent = "已保存 · " + cur.updated;
+      renderActualSpend();
+    });
+  });
+}
+
+window.goDay = (id) => {
+  state.activeDay = id;
+  saveState();
+  renderDayStrip();
+  renderDays();
+  window.scrollTo({ top: 180, behavior: "smooth" });
+};
+
+/* === Budget Computation === */
+function computeBudget() {
+  const rJ = state.rateJpy / 100;
+  const rH = state.rateHkd;
+  const cats = { big: 0, hotel: 0, transit: 0, tickets: 0, food: 0, misc: 0 };
+  const rows = [];
+
+  BUDGET_BASE.forEach(item => {
+    const cnyVal = item.cny + item.jpy * rJ + item.hkd * rH;
+    cats[item.cat] += cnyVal;
+    rows.push({ ...item, cnyVal });
+  });
+
+  BUDGET_TOGGLES.forEach(t => {
+    if (!state.budgetOpts[t.id]) return;
+    const jpy = t.cur === "JPY" ? t.amt : 0;
+    const cny = t.cur === "CNY" ? t.amt : 0;
+    const cnyVal = cny + jpy * rJ;
+    cats[t.cat] += cnyVal;
+    rows.push({ cat: t.cat, name: "【选配】" + t.label, jpy, hkd: 0, cny, cnyVal, note: "可切换" });
+  });
+
+  const grand = Object.values(cats).reduce((a, b) => a + b, 0);
+  return { cats, rows, grand };
+}
+
+function renderBudget() {
+  const rJ = state.rateJpy / 100;
+  const rH = state.rateHkd;
+  document.getElementById("fx-quick-ref").textContent = `1 CNY ≈ ${(1/rJ).toFixed(1)} JPY ｜ ${(1/rH).toFixed(2)} HKD`;
+
+  const { cats, rows, grand } = computeBudget();
+  document.getElementById("budget-grand-total").textContent = fmtCNY(grand);
+  const diff = grand - 10000;
+  document.getElementById("budget-target-diff").textContent =
+    diff <= 0 ? `低于 10,000 元预算目标，尚有约 ${fmtCNY(-diff)} 缓冲空间。` : `高于 10,000 元目标约 ${fmtCNY(diff)}（可关闭上方选配或切至极简版）。`;
+
+  // Toggles
+  const tog = document.getElementById("budget-toggles");
+  tog.innerHTML = BUDGET_TOGGLES.map(t =>
+    `<label class="toggle-chip"><input type="checkbox" data-btog="${t.id}" ${state.budgetOpts[t.id]?"checked":""}> ${esc(t.label)}</label>`
+  ).join("");
+  tog.querySelectorAll("[data-btog]").forEach(chk => {
+    chk.addEventListener("change", () => {
+      state.budgetOpts[chk.dataset.btog] = chk.checked;
+      saveState();
+      renderBudget();
+      updateHeroStats();
+    });
+  });
+
+  // Stack bar
+  document.getElementById("budget-stack-bar").innerHTML = Object.entries(CAT_META).map(([k, m]) => {
+    const pct = Math.max(0, cats[k] / Math.max(1, grand) * 100);
+    return `<div class="stack-seg" style="width:${pct.toFixed(2)}%;background:${m.color}" title="${m.label}: ${fmtCNY(cats[k])}"></div>`;
+  }).join("");
+  document.getElementById("budget-legend").innerHTML = Object.entries(CAT_META).map(([k, m]) =>
+    `<span><i class="legend-dot" style="background:${m.color}"></i>${m.label} <strong class="num">${fmtCNY(cats[k])}</strong></span>`
+  ).join("");
+
+  // Table
+  const tbody = Object.keys(CAT_META).map(k => {
+    const group = rows.filter(r => r.cat === k);
+    if (!group.length) return "";
+    const sub = group.map(r => `<tr>
+      <td>${esc(r.name)}</td>
+      <td class="r num">${r.jpy ? r.jpy.toLocaleString() : "—"}</td>
+      <td class="r num">${r.hkd ? r.hkd.toFixed(1) : "—"}</td>
+      <td class="r num">${r.cny ? r.cny.toLocaleString() : "—"}</td>
+      <td class="r num"><strong>${Math.round(r.cnyVal).toLocaleString()}</strong></td>
+      <td style="color:var(--muted);font-size:12px;">${esc(r.note || "")}</td>
+    </tr>`).join("");
+    return `${sub}<tr class="subtotal"><td colspan="4">${CAT_META[k].label}小计</td><td class="r num">${Math.round(cats[k]).toLocaleString()} 元</td><td></td></tr>`;
+  }).join("");
+
+  document.getElementById("budget-detail-table").innerHTML = `
+    <thead><tr><th>项目明细</th><th class="r">JPY</th><th class="r">HKD</th><th class="r">CNY</th><th class="r">折合 CNY</th><th>备注</th></tr></thead>
+    <tbody>${tbody}
+      <tr class="subtotal" style="background:var(--indigo-soft);"><td colspan="4">当前总计（不含大额伴手礼购物）</td><td class="r num" style="color:var(--indigo);font-size:15px;">${fmtCNY(grand)}</td><td></td></tr>
+    </tbody>`;
+
+  renderActualSpend();
+}
+
+function renderActualSpend() {
+  let sumJpy = 0;
+  const entries = [];
+  DAYS.forEach(d => {
+    const s = parseFloat((state.diary[d.id] && state.diary[d.id].spend) || "");
+    if (!isNaN(s) && s > 0) {
+      sumJpy += s;
+      entries.push(`${d.short} ${d.city}: ${s.toLocaleString()} JPY`);
+    }
+  });
+  const el = document.getElementById("actual-spend-summary");
+  if (!entries.length) {
+    el.textContent = "尚未在每日旅行手记中填写「今日额外实记消费 JPY」。旅途中记录后会自动在此汇总并换算为人民币！";
+  } else {
+    el.innerHTML = `累计实记：<strong class="num">${sumJpy.toLocaleString()} JPY（≈ ${fmtCNY(sumJpy * state.rateJpy / 100)}）</strong><div style="margin-top:6px;color:var(--muted);">${entries.join(" ｜ ")}</div>`;
+  }
+}
+
+/* === Bookings === */
+function renderBookings() {
+  const el = document.getElementById("booking-grid");
+  el.innerHTML = BOOKINGS.map(b => {
+    const done = !!state.bookings[b.id];
+    const cls = done ? "done" : (b.urgent ? "urgent" : "");
+    return `<div class="cd-card ${cls}">
+      <div class="cd-top">
+        <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-weight:700;font-size:13.5px;">
+          <input type="checkbox" class="chk" data-book="${b.id}" ${done?"checked":""} style="margin-top:2px;" />
+          <span style="${done?"text-decoration:line-through;color:var(--muted);":""}">${esc(b.title)}</span>
+        </label>
+        <span class="cd-time num">${done ? "已完成" : fmtDiff(b.deadline)}</span>
+      </div>
+      <div style="font-size:12px;color:var(--indigo);font-weight:600;">节点：${esc(b.when)}</div>
+      <div style="font-size:12.5px;color:var(--muted);">${esc(b.note)}</div>
+    </div>`;
+  }).join("");
+  el.querySelectorAll("[data-book]").forEach(chk => {
+    chk.addEventListener("change", () => {
+      state.bookings[chk.dataset.book] = chk.checked;
+      saveState();
+      renderBookings();
+      updateHeroStats();
+    });
+  });
+}
+
+/* === Packing === */
+function getAllPackingItems() {
+  const all = [];
+  PACKING_CATS.forEach(c => c.items.forEach((txt, i) => all.push({ id: `${c.key}-${i}`, cat: c.key, text: txt, custom: false })));
+  state.customPack.forEach(x => all.push({ ...x, custom: true }));
+  return all;
+}
+
+function renderPacking() {
+  const all = getAllPackingItems();
+  const done = all.filter(i => state.packing[i.id]).length;
+  document.getElementById("pack-progress-txt").textContent = `${done} / ${all.length}`;
+  document.getElementById("pack-progress-bar").style.width = (all.length ? done / all.length * 100 : 0).toFixed(1) + "%";
+
+  const grid = document.getElementById("packing-grid");
+  grid.innerHTML = PACKING_CATS.map(c => {
+    const items = all.filter(x => x.cat === c.key);
+    return `<div class="card" style="margin-bottom:0;">
+      <h3 class="card-title" style="font-size:14.5px;">${c.label}</h3>
+      ${items.map(it => `<label class="pack-item ${state.packing[it.id]?"checked":""}">
+        <input type="checkbox" class="chk" data-pack="${it.id}" ${state.packing[it.id]?"checked":""} style="margin-top:2px;" />
+        <span style="flex:1;">${esc(it.text)}</span>
+        ${it.custom ? `<button type="button" data-del-pack="${it.id}" style="border:none;background:none;color:var(--muted);cursor:pointer;font-size:12px;">✕</button>` : ""}
+      </label>`).join("")}
+    </div>`;
+  }).join("");
+
+  grid.querySelectorAll("[data-pack]").forEach(chk => {
+    chk.addEventListener("change", () => {
+      state.packing[chk.dataset.pack] = chk.checked;
+      saveState();
+      renderPacking();
+      updateHeroStats();
+    });
+  });
+  grid.querySelectorAll("[data-del-pack]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      state.customPack = state.customPack.filter(x => x.id !== btn.dataset.delPack);
+      delete state.packing[btn.dataset.delPack];
+      saveState();
+      renderPacking();
+      updateHeroStats();
+    });
+  });
+}
+
+/* === Guide (Hotels, Rules, Contingency) === */
+let activeCont = "全部";
+function renderGuide() {
+  document.getElementById("hotel-grid").innerHTML = HOTELS.map(h => `
+    <div class="hotel-card ${h.warn?"warn-hotel":""}">
+      <div style="font-size:11.5px;font-weight:700;color:${h.warn?"var(--vermilion)":"var(--sage)"};">${esc(h.status)}</div>
+      <div style="font-weight:700;font-size:14.5px;">${esc(h.cn)}</div>
+      <div style="font-size:11.5px;color:var(--muted);">${esc(h.name)}</div>
+      <div style="font-size:12.5px;"><strong>日期：</strong>${esc(h.dates)}</div>
+      <div style="font-size:12.5px;"><strong>规则：</strong>${esc(h.time)}</div>
+      <div style="font-size:12.5px;background:${h.warn?"var(--vermilion-soft)":"var(--sage-soft)"};padding:7px 9px;border-radius:8px;">${esc(h.luggage)}</div>
+      <div style="font-size:12px;color:var(--ink-2);"><strong>交通：</strong>${esc(h.station)}</div>
+      <div style="font-size:12px;color:var(--muted);"><strong>宿泊税：</strong>${esc(h.tax)}</div>
+    </div>`).join("");
+
+  document.getElementById("rule-list").innerHTML = RULES.map(r => `<div class="rule-item">${r}</div>`).join("");
+
+  const cats = ["全部", ...new Set(CONTINGENCIES.map(c => c.cat))];
+  const cf = document.getElementById("cont-filters");
+  cf.innerHTML = cats.map(c => `<button class="pill-btn ${activeCont===c?"active":""}" data-cc="${c}">${c}</button>`).join("");
+  cf.querySelectorAll("[data-cc]").forEach(btn => {
+    btn.addEventListener("click", () => { activeCont = btn.dataset.cc; renderGuide(); });
+  });
+  document.getElementById("cont-list").innerHTML = CONTINGENCIES
+    .filter(c => activeCont === "全部" || c.cat === activeCont)
+    .map(c => `<div class="rule-item" style="margin-bottom:8px;"><strong>【${esc(c.cat)}】${esc(c.title)}：</strong>${esc(c.plan)}</div>`).join("");
+}
+
+/* === View Switching & Events === */
+function switchView(name) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+window.switchView = switchView;
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchView(btn.dataset.view));
+});
+
+document.getElementById("btn-theme").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  saveState();
+  applyTheme();
+});
+
+document.getElementById("btn-print").addEventListener("click", () => {
+  state.expandAll = true;
+  renderDays();
+  window.print();
+});
+
+document.getElementById("btn-mode-toggle").addEventListener("click", (e) => {
+  state.expandAll = !state.expandAll;
+  e.target.textContent = state.expandAll ? "📄 切换单日视图" : "📑 展开全部15天";
+  saveState();
+  renderDayStrip();
+  renderDays();
+});
+
+document.querySelectorAll("#priority-filters .pill-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#priority-filters .pill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    renderDays();
+  });
+});
+
+document.getElementById("search-input").addEventListener("input", (e) => {
+  searchTerm = e.target.value;
+  if (searchTerm.trim() && !state.expandAll) {
+    state.expandAll = true;
+    document.getElementById("btn-mode-toggle").textContent = "📄 切换单日视图";
+  }
+  renderDays();
+});
+
+/* FX & Converter */
+const rJpyEl = document.getElementById("rate-jpy");
+const rHkdEl = document.getElementById("rate-hkd");
+rJpyEl.value = state.rateJpy;
+rHkdEl.value = state.rateHkd;
+rJpyEl.addEventListener("input", () => {
+  const v = parseFloat(rJpyEl.value);
+  if (v > 0) { state.rateJpy = v; saveState(); renderBudget(); updateHeroStats(); }
+});
+rHkdEl.addEventListener("input", () => {
+  const v = parseFloat(rHkdEl.value);
+  if (v > 0) { state.rateHkd = v; saveState(); renderBudget(); updateHeroStats(); }
+});
+
+const cJpy = document.getElementById("conv-jpy");
+const cCny = document.getElementById("conv-cny");
+const cHkd = document.getElementById("conv-hkd");
+cJpy.addEventListener("input", () => {
+  const v = parseFloat(cJpy.value);
+  if (isNaN(v)) { cCny.value = ""; cHkd.value = ""; return; }
+  const cny = v * state.rateJpy / 100;
+  cCny.value = cny.toFixed(2);
+  cHkd.value = (cny / state.rateHkd).toFixed(2);
+});
+cCny.addEventListener("input", () => {
+  const v = parseFloat(cCny.value);
+  if (isNaN(v)) { cJpy.value = ""; cHkd.value = ""; return; }
+  cJpy.value = Math.round(v / (state.rateJpy / 100));
+  cHkd.value = (v / state.rateHkd).toFixed(2);
+});
+cHkd.addEventListener("input", () => {
+  const v = parseFloat(cHkd.value);
+  if (isNaN(v)) { cJpy.value = ""; cCny.value = ""; return; }
+  const cny = v * state.rateHkd;
+  cCny.value = cny.toFixed(2);
+  cJpy.value = Math.round(cny / (state.rateJpy / 100));
+});
+
+document.getElementById("btn-preset-frugal").addEventListener("click", () => {
+  state.budgetOpts = { skytree: false, fujiRope: false, kodaiji: false, bridgeSci: false, azabudai: false, kasuga: false, uroko: false, baggage: false, hkNight: false, cheapFlight: true, frugalFood: true };
+  saveState(); renderBudget(); updateHeroStats();
+});
+document.getElementById("btn-preset-std").addEventListener("click", () => {
+  state.budgetOpts = Object.fromEntries(BUDGET_TOGGLES.map(t => [t.id, t.std]));
+  saveState(); renderBudget(); updateHeroStats();
+});
+
+/* Add custom pack item */
+document.getElementById("btn-pack-add").addEventListener("click", () => {
+  const inp = document.getElementById("pack-add-input");
+  const txt = inp.value.trim();
+  if (!txt) return;
+  const cat = document.getElementById("pack-add-cat").value;
+  state.customPack.push({ id: "c-" + Date.now(), cat, text: txt });
+  inp.value = "";
+  saveState();
+  renderPacking();
+  updateHeroStats();
+});
+
+/* Export / Import / Reset */
+function exportJson() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "japan-winter-2027-log-backup.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+document.getElementById("btn-export-json").addEventListener("click", exportJson);
+document.getElementById("btn-export-top").addEventListener("click", exportJson);
+
+document.getElementById("input-import-json").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      state = Object.assign(defaultState(), parsed);
+      saveState();
+      initAll();
+      alert("已成功恢复备份数据！");
+    } catch (err) {
+      alert("备份文件格式有误，无法导入。");
+    }
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById("btn-reset-all").addEventListener("click", () => {
+  if (!confirm("确定清空所有打卡、手记、实际记账和自定义物品吗？建议先导出备份。")) return;
+  state = defaultState();
+  saveState();
+  initAll();
+});
+
+function initAll() {
+  applyTheme();
+  renderDayStrip();
+  renderDays();
+  renderBudget();
+  renderBookings();
+  renderPacking();
+  renderGuide();
+  updateHeroStats();
+}
+
+initAll();
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+setInterval(() => {
+  document.getElementById("stat-countdown").textContent = fmtDiff("2027-01-22T21:08:00+08:00");
+  renderBookings();
+}, 60000);
+</script>
+</body>
+</html>
